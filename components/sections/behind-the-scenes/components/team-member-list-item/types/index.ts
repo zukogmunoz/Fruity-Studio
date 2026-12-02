@@ -1,0 +1,1 @@
+export type { TeamMemberListItemProps } from './team-member-list-item'

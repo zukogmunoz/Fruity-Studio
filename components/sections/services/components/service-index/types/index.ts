@@ -1,0 +1,1 @@
+export type { IndexProps } from './index.type'

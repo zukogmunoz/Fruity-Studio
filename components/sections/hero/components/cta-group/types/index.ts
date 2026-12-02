@@ -1,0 +1,1 @@
+export type { CtaGroupProps } from './cta-group.type'

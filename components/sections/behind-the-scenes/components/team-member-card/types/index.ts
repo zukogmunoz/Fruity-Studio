@@ -1,0 +1,1 @@
+export type { TeamMemberCardProps } from './team-member-card.type'

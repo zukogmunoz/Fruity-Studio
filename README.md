@@ -29,6 +29,28 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Firebase / Firestore
+
+The landing page reads Firestore through `lib/cms/` and falls back to `lib/content.ts` when Firebase is not configured or a document is unavailable.
+
+1. Enable Firestore in Firebase Console.
+2. Deploy `firestore.rules` from this repository.
+3. Create the two content documents described below.
+4. Copy `.env.example` to `.env.local` only when the Firebase configuration needs to change.
+
+Create these Firestore documents:
+
+- `site-content/es`
+- `site-content/en`
+
+Their fields can use the same nested structure as `Dictionary` in `lib/content.ts`. Missing fields automatically fall back to the local Spanish or English dictionary.
+
+To migrate the current dictionaries again from `lib/content.ts`, run:
+
+```bash
+npm run firebase:migrate-content
+```
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

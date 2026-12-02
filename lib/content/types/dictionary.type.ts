@@ -1,0 +1,140 @@
+import type {
+  ImageItem,
+  NavLink,
+  Package,
+  PortfolioCategory,
+  Service,
+  TeamMember,
+} from './content.type'
+
+/**
+ * Dictionary interface defines the full localized content structure for the site.
+ * @property {Object} meta - Page metadata (title and description).
+ * @property {Object} nav - Navigation labels, links, menu controls, and language label.
+ * @property {Object} hero - Hero section copy, CTAs, and images.
+ * @property {string[]} marquee - Marquee text items.
+ * @property {Object} services - Services section copy, localized count formatter, and items.
+ * @property {Object} packages - Packages section copy, featured badge, CTA, and items.
+ * @property {Object} portfolio - Portfolio section copy, filter labels, localized view formatter, and category names.
+ * @property {Object} team - Team section copy, localized portrait alt formatter, gallery label, members, and gallery images.
+ * @property {Object} socials - Socials section copy, new-tab label, and feed images.
+ * @property {Object} contact - Contact form copy, labels, placeholders, errors, and submission states.
+ * @property {Object} footer - Footer section labels.
+ * @property {Object} chat - Chat widget copy, suggestions, and roles.
+ */
+export interface Dictionary {
+  meta: {
+    title: string
+    description: string
+  }
+  nav: {
+    label: string
+    links: NavLink[]
+    menu: string
+    close: string
+    cta: string
+    language: string
+  }
+  hero: {
+    titleBefore: string
+    highlight: string
+    kicker: string
+    subtitle: string
+    primaryCta: string
+    secondaryCta: string
+    images: ImageItem[]
+  }
+  marquee: string[]
+  services: {
+    kicker: string
+    title: string
+    count: (n: number) => string
+    items: Service[]
+  }
+  packages: {
+    kicker: string
+    title: string
+    note: string
+    featuredBadge: string
+    cta: string
+    items: Package[]
+  }
+  portfolio: {
+    kicker: string
+    title: string
+    note: string
+    filterLabel: string
+    all: string
+    view: (title: string) => string
+    close: string
+    categories: Record<PortfolioCategory, string>
+  }
+  team: {
+    kicker: string
+    title: string
+    portraitAlt: (name: string) => string
+    galleryLabel: string
+    members: TeamMember[]
+    gallery: ImageItem[]
+  }
+  socials: {
+    kicker: string
+    title: string
+    note: string
+    newTab: string
+    feed: ImageItem[]
+  }
+  contact: {
+    title: string
+    intro: string
+    whatsappDirect: string
+    location: string
+    labels: {
+      nombre: string
+      email: string
+      whatsapp: string
+      servicio: string
+      paquete: string
+      mensaje: string
+    }
+    placeholders: {
+      nombre: string
+      email: string
+      whatsapp: string
+      mensaje: string
+    }
+    chooseService: string
+    noPackage: string
+    errors: {
+      nombre: string
+      email: string
+      emailInvalid: string
+      whatsapp: string
+      whatsappInvalid: string
+      servicio: string
+      mensaje: string
+      paquete: string
+    }
+    submit: string
+    sending: string
+    success: string
+  }
+  footer: {
+    where: string
+    sections: string
+    socials: string
+  }
+  chat: {
+    open: string
+    title: string
+    close: string
+    greeting: string
+    placeholder: string
+    send: string
+    inputLabel: string
+    error: string
+    suggestions: string[]
+    you: string
+    bot: string
+  }
+}

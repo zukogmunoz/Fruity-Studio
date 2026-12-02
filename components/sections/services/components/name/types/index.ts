@@ -1,0 +1,1 @@
+export type { NameProps } from './name.type'

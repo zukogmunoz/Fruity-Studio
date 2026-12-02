@@ -1,0 +1,1 @@
+export type { TeamMemberImageProps } from './team-member-image.type'

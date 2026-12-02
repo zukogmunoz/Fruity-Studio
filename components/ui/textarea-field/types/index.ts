@@ -1,0 +1,1 @@
+export type { TextareaFieldProps } from './textarea-field.type'

@@ -1,0 +1,1 @@
+export type { TitleProps } from './title.type'

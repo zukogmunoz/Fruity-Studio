@@ -1,0 +1,1 @@
+export type { TeamMemberHeaderProps } from './team-member-header.type'

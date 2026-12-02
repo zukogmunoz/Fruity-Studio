@@ -1,0 +1,1 @@
+export type { SocialsProps } from './socials.type'

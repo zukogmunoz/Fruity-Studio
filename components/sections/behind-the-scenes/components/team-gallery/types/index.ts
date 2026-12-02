@@ -1,0 +1,1 @@
+export type { TeamGalleryProps } from './team-gallery.type'

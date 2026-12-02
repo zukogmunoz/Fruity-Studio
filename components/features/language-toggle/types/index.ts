@@ -1,0 +1,1 @@
+export type { LanguageButtonProps } from './language-toggle.type'

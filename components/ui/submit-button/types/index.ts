@@ -1,0 +1,1 @@
+export type { SubmitButtonProps } from './submit-button.type'

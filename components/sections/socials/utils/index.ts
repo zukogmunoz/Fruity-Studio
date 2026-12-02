@@ -1,0 +1,1 @@
+export * from './get-external-link.util'

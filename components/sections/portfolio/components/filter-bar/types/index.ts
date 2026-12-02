@@ -1,0 +1,1 @@
+export type { FilterBarProps } from './filter-bar.type'

@@ -1,0 +1,1 @@
+export type { ContentProps } from './content.type'

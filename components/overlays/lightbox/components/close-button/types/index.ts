@@ -1,0 +1,1 @@
+export type { CloseButtonProps } from './close-button.type'

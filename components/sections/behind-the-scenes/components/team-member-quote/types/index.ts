@@ -1,0 +1,1 @@
+export type { TeamMemberQuoteProps } from './team-member-quote.type'

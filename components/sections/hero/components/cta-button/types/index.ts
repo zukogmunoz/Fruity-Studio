@@ -1,0 +1,1 @@
+export type { CtaButtonProps } from './cta-button.type'

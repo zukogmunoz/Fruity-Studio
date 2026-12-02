@@ -1,0 +1,1 @@
+export type { InfoPanelProps } from './info-panel.type'

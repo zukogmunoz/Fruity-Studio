@@ -6,12 +6,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "firebase:login": "firebase login",
+    "firebase:rules": "firebase deploy --only firestore:rules",
+    "firebase:migrate-content": "node --experimental-strip-types scripts/migrate-content-to-firestore.mjs"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.122",
+    "@ai-sdk/react": "^4.0.183",
+    "@base-ui/react": "^1.9.0",
+    "@emailjs/browser": "^5.0.3",
+    "ai": "^7.0.179",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "firebase": "^11.10.0",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.76.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -20,6 +34,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "firebase-tools": "^15.37.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

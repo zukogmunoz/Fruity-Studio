@@ -1,0 +1,1 @@
+export type { FeaturesProps } from './feature.type'

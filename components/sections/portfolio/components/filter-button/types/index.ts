@@ -1,0 +1,1 @@
+export type { FilterButtonProps } from './filter-button.type'

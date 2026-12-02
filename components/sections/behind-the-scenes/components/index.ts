@@ -1,0 +1,7 @@
+export * from './team-member-card'
+export * from './team-member-header'
+export * from './team-member-image'
+export * from './team-member-quote'
+export * from './team-gallery'
+export * from './team-gallery-item'
+export * from './team-member-list-item'

@@ -1,0 +1,1 @@
+export type { KickerProps } from './kicker.type'

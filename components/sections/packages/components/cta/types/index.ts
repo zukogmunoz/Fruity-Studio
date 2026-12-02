@@ -1,0 +1,1 @@
+export type { CtaProps } from './cta.type'

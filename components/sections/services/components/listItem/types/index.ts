@@ -1,0 +1,1 @@
+export type { ListItemProps } from './list-item.type'

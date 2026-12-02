@@ -1,0 +1,1 @@
+export type { FadeUpProps } from './fade-up.type'
