@@ -21,7 +21,7 @@ export function Header({ pkg, featuredBadge }: HeaderProps) {
         >
           {pkg.name}
         </Heading>
-        <p className={`mt-2 ${featured ? 'text-paper/70' : 'text-ink/60'}`}>
+        <p className={`mt-2 ${featured ? 'text-surface-foreground/70' : 'text-ink/60'}`}>
           {pkg.tagline}
         </p>
       </div>

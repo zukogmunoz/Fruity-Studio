@@ -1,3 +1,4 @@
+import type { SocialLink } from '@/lib/content'
 import { FeedPostProps } from "./feed-post.type"
 
 /**
@@ -14,5 +15,6 @@ export interface LocaleProps {
   title: string
   note: string
   newTab: string
+  links: SocialLink[]
   feed: FeedPostProps[]
 }

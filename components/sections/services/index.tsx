@@ -14,7 +14,7 @@ export function Services() {
   const { services } = useLocale().t
 
   return (
-    <section id={SERVICES_SECTION_ID} className="px-4 py-7 md:px-6 md:py-32">
+    <section id={SERVICES_SECTION_ID} className="px-4 py-20 md:px-6 md:py-20">
       <SectionHeading
         kicker={services.kicker}
         title={services.title}

@@ -9,6 +9,7 @@ import { Socials } from '@/components/sections/socials'
 import { Contact } from '@/components/sections/contact'
 import { Footer } from '@/components/layout/footer'
 import { PackageSelectionProvider } from '@/components/features/package-selection'
+import { CookieBanner } from '@/components/features/cookie-banner'
 
 export default function Page() {
   return (
@@ -25,6 +26,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <CookieBanner />
     </PackageSelectionProvider>
   )
 }

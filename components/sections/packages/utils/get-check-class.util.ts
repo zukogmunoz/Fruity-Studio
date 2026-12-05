@@ -5,5 +5,5 @@
  * @returns {string} - The appropriate check class.
  */
 export function getCheckClass(featured: boolean) {
-  return featured ? 'text-lime' : 'text-ink'
+  return featured ? 'text-surface-foreground' : 'text-ink'
 }

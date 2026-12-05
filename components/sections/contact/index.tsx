@@ -58,7 +58,10 @@ export function Contact() {
           <Form
             copy={c}
             services={t.services.items}
-            packages={t.packages.items}
+            packages={[
+              ...t.packages.items,
+              ...t['web-development-packages'].items,
+            ]}
             form={form}
             errors={errors}
             selectedPackage={selectedPackage}

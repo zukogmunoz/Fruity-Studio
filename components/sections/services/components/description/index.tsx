@@ -8,7 +8,7 @@ import { DescriptionProps } from "./types";
  */
 export function Description({ description }: DescriptionProps) {
   return (
-    <p className="max-w-md text-lg leading-relaxed text-ink/70 group-hover:text-lime-foreground">
+    <p className="max-w-md text-lg leading-relaxed text-ink/70 group-hover:text-primary-foreground">
       {description}
     </p>
   )

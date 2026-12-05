@@ -16,7 +16,7 @@ export function Toast({
   visible,
   message,
   wrapperClassName = 'pointer-events-none fixed inset-x-0 bottom-24 z-70 flex justify-center px-4',
-  className = 'rounded-full bg-lime px-6 py-4 font-semibold text-lime-foreground',
+  className = 'rounded-full bg-primary px-6 py-4 font-semibold text-primary-foreground',
 }: ToastProps) {
   return (
     <div aria-live="polite" className={wrapperClassName}>

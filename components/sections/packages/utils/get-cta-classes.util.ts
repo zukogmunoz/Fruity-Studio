@@ -6,6 +6,6 @@
  */
 export function getCtaClasses(featured: boolean) {
   return featured
-    ? 'bg-lime text-lime-foreground hover:bg-[#f7f7f2]'
-    : 'bg-ink text-paper hover:bg-lime hover:text-lime-foreground'
+    ? 'bg-primary text-primary-foreground hover:brightness-110'
+    : 'bg-surface text-surface-foreground hover:bg-primary hover:text-primary-foreground'
 }

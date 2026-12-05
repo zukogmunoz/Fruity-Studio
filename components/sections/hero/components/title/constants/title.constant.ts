@@ -1,0 +1,1 @@
+export const HIGHLIGHT_INTERVAL_MS = 1800

@@ -5,5 +5,5 @@
  * @returns {string} - The appropriate muted text class.
  */
 export function getMutedTextClass(featured: boolean) {
-  return featured ? 'text-paper/70' : 'text-ink/60'
+  return featured ? 'text-surface-foreground/70' : 'text-ink/60'
 }

@@ -11,7 +11,7 @@ export function Name({ name }: NameProps) {
   return (
     <Heading
       as="h3"
-      className="font-display text-3xl font-medium uppercase leading-none tracking-tight md:text-5xl group-hover:text-lime-foreground"
+      className="font-display text-3xl font-medium uppercase leading-none tracking-tight md:text-5xl group-hover:text-primary-foreground"
     >
       {name}
     </Heading>

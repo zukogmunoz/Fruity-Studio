@@ -3,9 +3,7 @@ export const HERO_EASE = [0.22, 1, 0.36, 1] as const
 
 /** Título */
 export const HERO_TITLE_CLASSES =
-  'font-display text-[clamp(3.25rem,10.5vw,10rem)] font-medium uppercase leading-[0.88] tracking-[-0.045em] text-balance'
-
-export const HERO_HIGHLIGHT_CLASSES = 'bg-lime px-[0.08em] text-lime-foreground'
+  'font-display text-[clamp(2.75rem,6vw,6.25rem)] font-medium uppercase leading-[0.88] tracking-[-0.045em] text-balance'
 
 export const HERO_TITLE_ANIMATION = {
   initial: { opacity: 0, y: 40 },
@@ -14,11 +12,14 @@ export const HERO_TITLE_ANIMATION = {
 } as const
 
 /** Layout */
-export const HERO_SECTION_CLASSES = 'pt-28 md:pt-32'
-export const HERO_TITLE_WRAPPER_CLASSES = 'px-4 md:px-6'
-
-export const HERO_CONTENT_GRID_CLASSES =
-  'mt-14 grid gap-8 border-t border-ink/15 px-4 pt-8 md:mt-20 md:grid-cols-[1fr_2fr] md:px-6'
+export const HERO_SECTION_CLASSES = 'p-3 px-4 md:px-6'
+export const HERO_LAYOUT_CLASSES =
+  'grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-4'
+export const HERO_LEFT_COLUMN_CLASSES = 'flex flex-col items-start gap-10 text-left py-20'
+export const HERO_MEDIA_WRAPPER_CLASSES =
+  'relative hidden aspect-[4/4.5] w-full overflow-hidden md:block lg:-mr-6 lg:min-h-[560px]'
+export const HERO_MEDIA_IMAGE_CLASSES =
+  'object-cover grayscale transition duration-700 hover:scale-105 hover:grayscale-0'
 
 export const HERO_CONTENT_COLUMN_CLASSES = 'flex flex-col gap-8'
 
@@ -45,8 +46,8 @@ export const HERO_CTA_BUTTON_BASE_CLASSES =
   'rounded-full px-8 py-4 font-semibold uppercase transition'
 
 export const HERO_CTA_VARIANTS = {
-  primary: 'bg-ink text-paper hover:bg-lime hover:text-lime-foreground',
-  secondary: 'bg-mist hover:bg-ink hover:text-paper',
+  primary: 'bg-primary text-primary-foreground hover:brightness-110',
+  secondary: 'bg-mist text-ink hover:bg-primary hover:text-primary-foreground',
 } as const
 
 export const HERO_CTA_HREFS = {

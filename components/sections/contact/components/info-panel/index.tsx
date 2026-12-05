@@ -1,4 +1,6 @@
-import { contactInfo } from '@/lib/content'
+'use client'
+
+import { useLocale } from '@/lib/i18n'
 import { Link } from '@/components/ui'
 import {
   CONTACT_INFO_CLASSES,
@@ -27,9 +29,10 @@ import type { InfoPanelProps } from './types'
  * ```
  */
 export function InfoPanel({ copy }: InfoPanelProps) {
+  const { contactInfo } = useLocale().t
+
   return (
     <div className={CONTACT_INFO_CLASSES}>
-      <span className={CONTACT_INFO_DOT_CLASSES} aria-hidden />
       <p className={CONTACT_INFO_INTRO_CLASSES}>{copy.intro}</p>
       <div className={CONTACT_INFO_LINKS_CLASSES}>
         <Link href={`mailto:${contactInfo.email}`} className={CONTACT_INFO_LINK_CLASSES}>

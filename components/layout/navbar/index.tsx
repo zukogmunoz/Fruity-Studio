@@ -38,7 +38,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="rounded-full bg-ink px-6 py-4 text-sm font-semibold uppercase text-paper lg:hidden"
+          className="rounded-full bg-surface px-6 py-4 text-sm font-semibold uppercase text-surface-foreground lg:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
         >
@@ -46,7 +46,7 @@ export function Navbar() {
         </button>
         <Link
           href="#contacto"
-          className="rounded-full bg-lime px-6 py-4 text-sm font-semibold uppercase text-lime-foreground transition hover:bg-[#171717] hover:text-lime"
+          className="rounded-full bg-primary px-6 py-4 text-sm font-semibold uppercase text-primary-foreground transition hover:brightness-110"
         >
           {t.nav.cta}
         </Link>

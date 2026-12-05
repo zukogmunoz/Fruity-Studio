@@ -47,7 +47,7 @@ export function MobileMenu({
                 <Link
                   href={link.href}
                   onClick={onClose}
-                  className="block font-display text-6xl font-medium uppercase leading-tight tracking-tight text-[#f7f7f2] transition hover:bg-lime hover:text-[#171717]"
+                  className="block font-display text-6xl font-medium uppercase leading-tight tracking-tight text-[#f7f7f2] transition hover:bg-primary hover:text-primary-foreground"
                 >
                   {link.label}
                 </Link>
@@ -60,7 +60,7 @@ export function MobileMenu({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full bg-[#f7f7f2] px-6 py-4 text-sm font-semibold uppercase text-[#171717] transition hover:bg-lime"
+              className="rounded-full bg-[#f7f7f2] px-6 py-4 text-sm font-semibold uppercase text-[#171717] transition hover:bg-primary hover:text-primary-foreground"
             >
               {closeLabel}
             </button>

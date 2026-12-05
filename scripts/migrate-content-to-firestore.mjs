@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import ts from 'typescript'
 
 const projectId = 'fruitystudio-txlw3'
 const firebaseConfigPath = join(homedir(), '.config/configstore/firebase-tools.json')
@@ -12,7 +15,33 @@ if (!accessToken) {
   throw new Error('Firebase CLI is not authenticated. Run npm run firebase:login.')
 }
 
-const { dictionaries } = await import('../lib/content.ts')
+const require = createRequire(import.meta.url)
+
+function loadDictionaries() {
+  const prevHook = require.extensions['.ts']
+  require.extensions['.ts'] = (module, filename) => {
+    const source = readFileSync(filename, 'utf8')
+    const { outputText } = ts.transpileModule(source, {
+      fileName: filename,
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+        esModuleInterop: true,
+      },
+    })
+    return module._compile(outputText, filename)
+  }
+
+  try {
+    const entryPath = resolve(dirname(new URL(import.meta.url).pathname), '../lib/content/index.ts')
+    return require(entryPath).dictionaries
+  } finally {
+    if (prevHook) require.extensions['.ts'] = prevHook
+    else delete require.extensions['.ts']
+  }
+}
+
+const dictionaries = loadDictionaries()
 
 function toFirestoreValue(value) {
   if (value === null) return { nullValue: null }

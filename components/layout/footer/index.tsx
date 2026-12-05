@@ -1,6 +1,5 @@
 'use client'
 
-import { contactInfo, socialLinks } from '@/lib/content'
 import { useLocale } from '@/lib/i18n'
 import {
   FOOTER_BRAND_NAME,
@@ -37,16 +36,16 @@ export function Footer() {
           <Column title={t.footer.where}>
             <p className={FOOTER_TEXT_CLASSES}>{t.contact.location}</p>
             <Link
-              href={`mailto:${contactInfo.email}`}
+              href={`mailto:${t.contactInfo.email}`}
               className={`mt-1 block ${FOOTER_LINK_CLASSES}`}
             >
-              {contactInfo.email}
+              {t.contactInfo.email}
             </Link>
           </Column>
 
           <Nav label={t.footer.sections} links={t.nav.links} />
 
-          <Socials label={t.footer.socials} socials={socialLinks} />
+          <Socials label={t.footer.socials} socials={t.socials.links} />
         </div>
 
         <Brand name={FOOTER_BRAND_NAME} copyright={FOOTER_COPYRIGHT} />

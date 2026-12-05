@@ -27,20 +27,20 @@ export function SectionHeading({
   light?: boolean
 }) {
   return (
-    <FadeUp className="mb-12 md:mb-16">
-      <Heading className="font-display text-[clamp(3.5rem,13vw,11rem)] font-medium uppercase leading-[0.85] tracking-[-0.04em]">
+    <FadeUp className="mb-12 md:mb-6">
+      <Heading className="font-display text-[clamp(2.75rem,6vw,6.25rem)] font-medium uppercase leading-[0.85] tracking-[-0.04em]">
         {title}
       </Heading>
       <div
         className={`mt-8 flex flex-col gap-3 border-t pt-6 md:flex-row md:items-center md:justify-between ${
-          light ? 'border-paper/25' : 'border-ink/15'
+          light ? 'border-surface-foreground/25' : 'border-ink/15'
         }`}
       >
         <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.15em]">
-          <span className={`size-3 rounded-full ${light ? 'bg-lime' : 'bg-ink'}`} aria-hidden />
+          <span className={`size-3 rounded-full ${light ? 'bg-primary' : 'bg-ink'}`} aria-hidden />
           {kicker}
         </p>
-        {note && <p className={`text-sm ${light ? 'text-paper/60' : 'text-ink/60'}`}>{note}</p>}
+        {note && <p className={`text-sm ${light ? 'text-surface-foreground/60' : 'text-ink/60'}`}>{note}</p>}
       </div>
     </FadeUp>
   )

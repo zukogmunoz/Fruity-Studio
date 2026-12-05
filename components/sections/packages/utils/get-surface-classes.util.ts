@@ -5,5 +5,5 @@
  * @returns {string} - The appropriate surface classes.
  */
 export function getSurfaceClasses(featured: boolean) {
-  return featured ? 'bg-ink text-paper' : 'bg-mist'
+  return featured ? 'bg-surface text-surface-foreground' : 'bg-mist'
 }

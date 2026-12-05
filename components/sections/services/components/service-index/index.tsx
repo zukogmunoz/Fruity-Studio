@@ -10,7 +10,7 @@ import { IndexProps } from './types'
  */
 export function Index({ index }: IndexProps) {
   return (
-    <span className="text-sm font-semibold text-ink/50 group-hover:text-lime-foreground">
+    <span className="text-sm font-semibold text-ink/50 group-hover:text-primary-foreground">
       {formatIndex(index)}
     </span>
   )

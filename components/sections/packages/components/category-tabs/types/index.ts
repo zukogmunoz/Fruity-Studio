@@ -1,0 +1,1 @@
+export type { CategoryTabsProps } from './category-tabs.type'

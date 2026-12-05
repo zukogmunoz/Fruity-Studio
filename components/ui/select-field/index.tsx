@@ -1,3 +1,5 @@
+import { ChevronDown } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { FormField } from '../form-field'
 import { Select } from '../select'
 import { getFieldA11y } from '../text-field/utils'
@@ -36,19 +38,25 @@ export function SelectField({
       labelClassName={labelClassName}
       errorClassName={errorClassName}
     >
-      <Select
-        {...getFieldA11y(fieldKey, error)}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={controlClassName}
-      >
-        <option value="">{placeholder}</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </Select>
+      <div className="relative">
+        <Select
+          {...getFieldA11y(fieldKey, error)}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className={cn('appearance-none pr-10', controlClassName)}
+        >
+          <option value="">{placeholder}</option>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </Select>
+        <ChevronDown
+          className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-ink/60"
+          aria-hidden="true"
+        />
+      </div>
     </FormField>
   )
 }

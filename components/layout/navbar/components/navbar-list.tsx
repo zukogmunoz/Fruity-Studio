@@ -21,12 +21,12 @@ export const NavbarList = (t: {
   };
 }) => {
   return (
-    <ul className="hidden items-center gap-1 rounded-full bg-ink px-3 py-2 lg:flex">
+    <ul className="hidden items-center gap-1 rounded-full px-3 py-2 lg:flex bg-[#000000]">
       {t.nav.links.map((link) => (
         <li key={link.href}>
           <Link
             href={link.href}
-            className="block rounded-full px-4 py-2 text-sm font-semibold uppercase text-paper transition hover:bg-paper/15"
+            className="block rounded-full px-4 py-2 text-sm font-semibold uppercase text-surface-foreground transition hover:bg-white/15"
           >
             {link.label}
           </Link>

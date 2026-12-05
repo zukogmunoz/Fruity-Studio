@@ -4,16 +4,17 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full text-sm font-semibold uppercase outline-none transition-all select-none focus-visible:ring-2 focus-visible:ring-ink/40 disabled:pointer-events-none disabled:cursor-wait disabled:opacity-70 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full text-sm font-semibold uppercase outline-none transition-all select-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:pointer-events-none disabled:cursor-wait disabled:opacity-70 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        ink: 'bg-ink text-paper hover:bg-[#ffff00] hover:text-lime-foreground',
-        lime: 'bg-[#ffff00] text-lime-foreground hover:bg-[#171717] hover:text-lime',
-        paper: 'bg-paper text-ink hover:bg-[#ffff00] hover:text-lime-foreground',
+        primary: 'bg-primary text-primary-foreground hover:brightness-110',
+        secondary: 'bg-muted text-ink hover:bg-primary hover:text-primary-foreground',
+        ink: 'bg-surface text-surface-foreground hover:bg-primary hover:text-primary-foreground',
+        paper: 'bg-paper text-ink hover:bg-primary hover:text-primary-foreground',
         outline:
-          'border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper',
-        ghost: 'bg-transparent text-ink hover:bg-ink/10',
+          'border border-ink/25 bg-transparent text-ink hover:border-primary hover:bg-primary hover:text-primary-foreground',
+        ghost: 'bg-transparent text-ink hover:bg-muted',
       },
       size: {
         default: 'h-10 px-5',
@@ -23,7 +24,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'ink',
+      variant: 'primary',
       size: 'default',
     },
   },
@@ -31,7 +32,7 @@ const buttonVariants = cva(
 
 function Button({
   className,
-  variant = 'ink',
+  variant = 'primary',
   size = 'default',
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {

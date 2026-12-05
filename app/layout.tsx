@@ -1,7 +1,9 @@
+import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Inter_Tight } from 'next/font/google'
 import { defaultLocale, dictionaries } from '@/lib/content'
 import { LocaleProvider } from '@/lib/i18n'
+import { StoreProvider } from '@/lib/store'
 import './globals.css'
 
 const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight' })
@@ -37,7 +39,11 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
-        <LocaleProvider initialLocale={defaultLocale}>{children}</LocaleProvider>
+        <Suspense>
+          <StoreProvider>
+            <LocaleProvider initialLocale={defaultLocale}>{children}</LocaleProvider>
+          </StoreProvider>
+        </Suspense>
       </body>
     </html>
   )

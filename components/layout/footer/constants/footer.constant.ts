@@ -5,13 +5,13 @@ export const FOOTER_INNER_CLASSES =
 export const FOOTER_COLUMNS_CLASSES = 'grid gap-10 sm:grid-cols-3'
 
 export const FOOTER_HEADING_CLASSES =
-  'mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-lime'
+  'mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-[#f7f7f2]'
 
-export const FOOTER_HEADING_DOT_CLASSES = 'size-2 rounded-full bg-lime'
+export const FOOTER_HEADING_DOT_CLASSES = 'size-2 rounded-full bg-primary'
 
 export const FOOTER_TEXT_CLASSES = 'text-[#f7f7f2]/80'
 
-export const FOOTER_LINK_CLASSES = 'text-[#f7f7f2]/80 hover:text-lime'
+export const FOOTER_LINK_CLASSES = 'text-[#f7f7f2]/80 transition-colors hover:bg-primary hover:text-primary-foreground'
 
 export const FOOTER_LIST_CLASSES = 'flex flex-col gap-1'
 

@@ -21,7 +21,7 @@ export function Marquee() {
   const words = useLocale().t.marquee
 
   return (
-    <div className={MARQUEE_WRAPPER_CLASSES}>
+    <div className={MARQUEE_WRAPPER_CLASSES} style={{ background: '#000000'}}>
       <p className="sr-only">{toScreenReaderText(words)}</p>
       <motion.div
         className={MARQUEE_TRACK_CLASSES}

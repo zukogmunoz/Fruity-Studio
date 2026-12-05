@@ -5,9 +5,12 @@
   --foreground: #171717;
   --paper: #ffffff;
   --ink: #171717;
-  --lime: #ffff00;
-  --lime-foreground: #171717;
-  --marquee-dot: #ffff00;
+  --surface: #171717;
+  --surface-foreground: #f7f7f2;
+  --muted: #f2f2f2;
+  --primary: #0012ff;
+  --primary-foreground: #ffffff;
+  --marquee-dot: var(--primary);
   color-scheme: light;
 }
 
@@ -15,10 +18,13 @@
   --background: #171717;
   --foreground: #f7f7f2;
   --paper: #171717;
-  --ink: #ffff00;
-  --lime: #ffff00;
-  --lime-foreground: #171717;
-  --marquee-dot: #171717;
+  --ink: #f7f7f2;
+  --surface: #171717;
+  --surface-foreground: #f7f7f2;
+  --muted: #262626;
+  --primary: #0012ff;
+  --primary-foreground: #ffffff;
+  --marquee-dot: #0012ff;
   color-scheme: dark;
 }
 
@@ -27,8 +33,12 @@
   --color-foreground: var(--foreground);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-lime: var(--lime);
-  --color-lime-foreground: var(--lime-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-mist: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-marquee-dot: var(--marquee-dot);
   --font-sans: var(--font-inter);
   --font-display: var(--font-inter-tight);

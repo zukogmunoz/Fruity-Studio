@@ -13,7 +13,7 @@ export const SOCIAL_FEED_IMAGE_CLASSES = [
 
 export const SOCIAL_ROW_CLASSES = [
   'group flex items-center justify-between gap-4 py-6',
-  'transition-colors hover:bg-lime hover:text-lime-foreground md:px-4 md:py-8',
+  'transition-colors hover:bg-primary hover:text-primary-foreground md:px-4 md:py-8',
 ].join(' ')
 
 export const SOCIAL_ARROW_CLASSES = [

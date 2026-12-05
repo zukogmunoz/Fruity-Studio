@@ -24,7 +24,7 @@ export function SubmitButton({
       <Button
         type="submit"
         disabled={submitting}
-        variant="ink"
+        variant="primary"
         size="lg"
         className={className}
       >

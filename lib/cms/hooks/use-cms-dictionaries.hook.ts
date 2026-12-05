@@ -1,34 +1,31 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { dictionaries, locales, type Dictionary, type Locale } from '@/lib/content'
+import { useEffect } from 'react'
+import { locales } from '@/lib/content'
+import { setDictionary, useAppDispatch, useAppSelector } from '@/lib/store'
 import { createContentRepository } from '../create-content-repository'
 
 /**
- * React hook that subscribes to CMS dictionaries for all supported locales.
- *
- * Initializes state with the bundled static dictionaries and updates it whenever
- * the content repository emits new values for a locale. Subscriptions are cleaned
- * up on unmount.
- *
- * @returns {Record<Locale, Dictionary>} The current dictionary for each locale.
+ * React hook that subscribes to CMS dictionaries for all supported locales
+ * and syncs them into the Redux `cms` slice.
  */
 export function useCmsDictionaries() {
-  const [cmsDictionaries, setCmsDictionaries] = useState<Record<Locale, Dictionary>>(dictionaries)
+  const dispatch = useAppDispatch()
+  const cmsDictionaries = useAppSelector((state) => state.cms.dictionaries)
 
   useEffect(() => {
     const repository = createContentRepository()
 
     const unsubscribers = locales.map((locale) =>
       repository.subscribeToDictionary(locale, (dictionary) => {
-        setCmsDictionaries((current) => ({ ...current, [locale]: dictionary }))
+        dispatch(setDictionary({ locale, dictionary }))
       }),
     )
 
     return () => {
       unsubscribers.forEach((unsubscribe) => unsubscribe())
     }
-  }, [])
+  }, [dispatch])
 
   return cmsDictionaries
 }

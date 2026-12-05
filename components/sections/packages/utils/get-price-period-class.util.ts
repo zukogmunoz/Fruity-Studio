@@ -5,5 +5,5 @@
  * @returns {string} - The appropriate price period class.
  */
 export function getPricePeriodClass(featured: boolean) {
-  return featured ? 'text-paper/60' : 'text-ink/60'
+  return featured ? 'text-surface-foreground/60' : 'text-ink/60'
 }

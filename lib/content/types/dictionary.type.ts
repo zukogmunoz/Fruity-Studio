@@ -4,6 +4,7 @@ import type {
   Package,
   PortfolioCategory,
   Service,
+  SocialLink,
   TeamMember,
 } from './content.type'
 
@@ -37,7 +38,7 @@ export interface Dictionary {
   }
   hero: {
     titleBefore: string
-    highlight: string
+    highlight: string | string[]
     kicker: string
     subtitle: string
     primaryCta: string
@@ -54,6 +55,21 @@ export interface Dictionary {
   packages: {
     kicker: string
     title: string
+    subtitle: string
+    note: string
+    filterLabel: string
+    categories: {
+      redes: string
+      software: string
+    }
+    featuredBadge: string
+    cta: string
+    items: Package[]
+  }
+  'web-development-packages': {
+    kicker: string
+    title: string
+    subtitle: string
     note: string
     featuredBadge: string
     cta: string
@@ -82,7 +98,12 @@ export interface Dictionary {
     title: string
     note: string
     newTab: string
+    links: SocialLink[]
     feed: ImageItem[]
+  }
+  contactInfo: {
+    email: string
+    whatsapp: string
   }
   contact: {
     title: string
@@ -123,6 +144,12 @@ export interface Dictionary {
     where: string
     sections: string
     socials: string
+  }
+  cookies: {
+    label: string
+    message: string
+    accept: string
+    reject: string
   }
   chat: {
     open: string

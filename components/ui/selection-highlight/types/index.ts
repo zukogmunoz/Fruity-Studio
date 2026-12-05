@@ -1,0 +1,1 @@
+export type { SelectionHighlightProps } from './selection-highlight.type'
