@@ -1,58 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="public/logo.png" alt="Logo de Fruity Studio" width="112">
+</p>
 
-## Getting Started
+# 🍋 Fruity Studio
 
-First, run the development server:
+> Creamos cosas que funcionan, se ven bien y se recuerdan.
+
+Somos un estudio creativo remoto con base en **Resistencia, Chaco, Argentina**. Este repo es nuestra casa en internet: acá mostramos lo que hacemos, compartimos el detrás de escena y recibimos consultas para nuevos proyectos.
+
+**[Visitá Fruity Studio ↗](https://fruitystudio.netlify.app)** · Español / English
+
+## Qué hay adentro
+
+- **Servicios y paquetes:** identidad visual, flyers, redacción, redes, edición de video y desarrollo de software.
+- **Portfolio y detrás de escena:** una muestra de nuestro trabajo y de cómo lo hacemos.
+- **Contacto:** podés elegir un paquete y llevarlo directo al formulario de consulta.
+- **Panel interno (`/gestion-fruity`):** permite editar contenido en ambos idiomas y revisar los mensajes recibidos.
+
+El sitio está hecho con **Next.js (App Router), React, TypeScript y Tailwind CSS**. Usa **Firebase Auth y Firestore** para la gestión interna, **Resend** para los avisos por correo y se publica en **Netlify**.
+
+## Arrancá en local
+
+Con **Node.js 24** y **npm**, desde la raíz del proyecto:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [localhost:3000](http://localhost:3000). La web pública se puede recorrer sin configurar Firebase: usa los diccionarios locales de `lib/content/index.ts`. Para revisar el código con ESLint, corré `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conectá las integraciones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Para usar el panel y probar el envío de consultas, configurá **un proyecto de Firebase de prueba**. Habilitá Firestore y, para entrar al panel, activá el acceso por correo y contraseña en Firebase Auth y usá una cuenta autorizada en `firestore.rules`.
 
-## Learn More
+Agregá estas variables en `.env.local` con los datos de tu app web de Firebase:
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Firebase / Firestore
-
-The landing page reads Firestore through `lib/cms/` and falls back to `lib/content.ts` when Firebase is not configured or a document is unavailable.
-
-1. Enable Firestore in Firebase Console.
-2. Deploy `firestore.rules` from this repository.
-3. Create the two content documents described below.
-4. Copy `.env.example` to `.env.local` only when the Firebase configuration needs to change.
-
-Create these Firestore documents:
-
-- `site-content/es`
-- `site-content/en`
-
-Their fields can use the same nested structure as `Dictionary` in `lib/content.ts`. Missing fields automatically fall back to the local Spanish or English dictionary.
-
-To migrate the current dictionaries again from `lib/content.ts`, run:
-
-```bash
-npm run firebase:migrate-content
+```dotenv
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
 ```
 
-## Deploy on Vercel
+- **Contenido:** Firestore lee `site-content/es` y `site-content/en`. Si falta un campo, la web usa su versión local. El script `npm run firebase:migrate-content` escribe ambos diccionarios en el proyecto que tiene fijado en el código: revisá el destino antes de correrlo.
+- **Reglas:** `npm run firebase:login` inicia sesión en la CLI y `npm run firebase:rules` publica las reglas. Confirmá que la CLI apunta al proyecto correcto antes de publicarlas.
+- **Avisos por correo:** `RESEND_API_KEY` es una variable privada del servidor, necesaria para los avisos de `/api/contact/notify`, no para guardar consultas en Firestore. No la subas al repo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Mapa rápido
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Carpeta | Qué vas a encontrar |
+| --- | --- |
+| `app/` | Página principal, panel interno y ruta de notificación |
+| `components/sections/` | Secciones de la web pública |
+| `components/features/admin/` | Editor de contenido y bandeja de consultas |
+| `lib/content/` y `lib/cms/` | Diccionarios locales y acceso al contenido de Firestore |
+| `public/` | Logo y recursos estáticos |
+
+---
+
+Hecho con cariño en el Chaco. 🍊
