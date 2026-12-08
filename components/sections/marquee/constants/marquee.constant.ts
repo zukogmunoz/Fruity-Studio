@@ -1,6 +1,6 @@
 /** Contenedor exterior (fondo oscuro + overflow) */
 export const MARQUEE_WRAPPER_CLASSES =
-  'mt-20 overflow-hidden bg-surface py-6 text-surface-foreground md:mt-20 md:py-8'
+  'mt-13 overflow-hidden bg-surface py-6 text-surface-foreground md:mt-13 md:py-8'
 
 /** Track animado (ancho máximo + flex) */
 export const MARQUEE_TRACK_CLASSES = 'flex w-max'
