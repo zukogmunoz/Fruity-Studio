@@ -15,7 +15,7 @@ export const HERO_TITLE_ANIMATION = {
 export const HERO_SECTION_CLASSES = 'p-3 px-4 md:px-6'
 export const HERO_LAYOUT_CLASSES =
   'grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-4'
-export const HERO_LEFT_COLUMN_CLASSES = 'flex flex-col items-start gap-10 text-left py-20'
+export const HERO_LEFT_COLUMN_CLASSES = 'flex flex-col items-start gap-10 text-left py-13'
 export const HERO_MEDIA_WRAPPER_CLASSES =
   'relative hidden aspect-[4/4.5] w-full overflow-hidden md:block lg:-mr-6 lg:min-h-[560px]'
 export const HERO_MEDIA_IMAGE_CLASSES =
