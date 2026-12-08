@@ -1,4 +1,4 @@
-import { BuildPackageOptionsArgs, PackageOption } from "../types";
+import { BuildPackageOptionsArgs, PackageOption } from "../types/contact.type";
 
 /**
  * Combines the base packages with the web-development packages into a single
