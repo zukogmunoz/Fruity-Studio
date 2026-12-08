@@ -1,11 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { dictionaries, type Dictionary, type Locale } from '@/lib/content'
+import { dictionaries } from '@/lib/content'
 import type { AppError } from '@/lib/http'
-
-interface CmsState {
-  dictionaries: Record<Locale, Dictionary>
-  error: AppError | null
-}
+import { SLICE_NAMES } from '../constants'
+import type { CmsState, SetDictionaryPayload } from '../types'
 
 const initialState: CmsState = {
   dictionaries,
@@ -13,16 +10,13 @@ const initialState: CmsState = {
 }
 
 /**
- * Slice que almacena los diccionarios sincronizados desde Firestore (con fallback estático).
+ * Global CMS slice holding localized dictionaries synced from Firestore (with static fallback).
  */
 const cmsSlice = createSlice({
-  name: 'cms',
+  name: SLICE_NAMES.CMS,
   initialState,
   reducers: {
-    setDictionary(
-      state,
-      action: PayloadAction<{ locale: Locale; dictionary: Dictionary }>,
-    ) {
+    setDictionary(state, action: PayloadAction<SetDictionaryPayload>) {
       state.dictionaries[action.payload.locale] = action.payload.dictionary
       state.error = null
     },

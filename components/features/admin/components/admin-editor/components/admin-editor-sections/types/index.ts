@@ -1,0 +1,1 @@
+export type { AdminEditorSectionsProps } from './sections.type'

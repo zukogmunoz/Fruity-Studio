@@ -9,8 +9,16 @@ import { Socials } from '@/components/sections/socials'
 import { Contact } from '@/components/sections/contact'
 import { Footer } from '@/components/layout/footer'
 import { PackageSelectionProvider } from '@/components/features/package-selection'
-import { CookieBanner } from '@/components/features/cookie-banner'
 
+/**
+ * Home page.
+ *
+ * Composes the site's main sections inside `PackageSelectionProvider`, which
+ * shares the selected package between the packages and contact sections.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered home page.
+ */
 export default function Page() {
   return (
     <PackageSelectionProvider>
@@ -26,7 +34,6 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
-      <CookieBanner />
     </PackageSelectionProvider>
   )
 }

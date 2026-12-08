@@ -1,0 +1,1 @@
+export type { ObjectFieldEditorProps } from './object-field.type'

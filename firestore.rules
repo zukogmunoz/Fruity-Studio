@@ -1,12 +1,89 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: site-content
+// Document ID: {locale}
+// Fields:
+//   - Dynamic localized site content managed by authorized admins.
+//
+// Collection: contact-submissions
+// Document ID: {submissionId}
+// Fields:
+//   - nombre: string (required, 1..120 chars)
+//   - email: string (required, 1..200 chars)
+//   - whatsapp: string (required, 0..50 chars)
+//   - servicio: string (required, 0..80 chars)
+//   - mensaje: string (required, 1..2000 chars)
+//   - lastSubmittedAt: timestamp (required, must equal request.time)
+//
+// ===============================================================
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /site-content/{locale} {
-      allow read: if true;
-      allow create, update, delete: if request.auth != null;
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email in [
+          '0800juliancamilo@gmail.com',
+          'zukogmunoz@gmail.com',
+          'fruitystudio.team@gmail.com',
+          'xjuliancescobar@gmail.com'
+        ];
+    }
+
+    function isValidContactSubmission() {
+      return request.resource.data.keys().hasAll([
+          'nombre',
+          'email',
+          'whatsapp',
+          'servicio',
+          'mensaje',
+          'lastSubmittedAt'
+        ])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.nombre.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.size() <= 50
+        && request.resource.data.servicio is string
+        && request.resource.data.servicio.size() <= 80
+        && request.resource.data.mensaje is string
+        && request.resource.data.mensaje.size() > 0
+        && request.resource.data.mensaje.size() <= 2000
+        && request.resource.data.lastSubmittedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /site-content/{locale} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /contact-submissions/{submissionId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isValidContactSubmission() || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny catch-all
     match /{document=**} {
       allow read, write: if false;
     }

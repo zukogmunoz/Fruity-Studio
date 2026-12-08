@@ -1,86 +1,44 @@
 'use client'
 
-import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
-import type { ImageItem } from '@/lib/content'
-
-interface GridMotionProps {
-  images: ImageItem[]
-}
-
-const ROWS = [
-  { id: 'row-1', direction: -1, duration: 22 },
-  { id: 'row-2', direction: 1, duration: 26 },
-  { id: 'row-3', direction: -1, duration: 24 },
-] as const
+import { useReducedMotion } from 'framer-motion'
+import { GridMotionRow } from './components'
+import {
+  GRID_MOTION_CONTAINER_CLASSES,
+  GRID_MOTION_MASK_STYLE,
+  GRID_MOTION_ROWS,
+  GRID_MOTION_TILT_CLASSES,
+} from './constants'
+import type { GridMotionProps } from './types'
+import { buildRowTrack } from './utils'
 
 /**
- * Diagonal animated image grid inspired by ReactBits GridMotion.
- * Renders tilted rows of images that drift smoothly in alternating directions.
+ * GridMotion component renders a diagonal, animated grid of images inspired by
+ * ReactBits GridMotion.
+ *
+ * Images are distributed across the configured rows (`GRID_MOTION_ROWS`), each
+ * receiving a rotated and duplicated track via `buildRowTrack` for seamless
+ * looping. Returns `null` when there are no images. Animation is disabled when
+ * the user prefers reduced motion.
+ *
+ * @component
+ * @param {GridMotionProps} props - The component props.
+ * @returns {JSX.Element | null} The rendered animated grid, or `null` when empty.
  */
 export function GridMotion({ images }: GridMotionProps) {
   const reduceMotion = useReducedMotion()
-  const items = images.length > 0 ? images : []
-
-  if (items.length === 0) return null
+  if (images.length === 0) return null
 
   return (
-    <div
-      className="relative flex size-full items-center justify-center overflow-hidden"
-      style={{
-        maskImage:
-          'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
-      }}
-    >
-      <div className="flex w-[150%] -rotate-12 flex-col gap-3">
-        {ROWS.map((row, rowIndex) => {
-          const rowImages = [
-            ...items.slice(rowIndex % items.length),
-            ...items.slice(0, rowIndex % items.length),
-          ]
-          const track = [...rowImages, ...rowImages]
-
-          return (
-            <motion.div
-              key={row.id}
-              className="flex shrink-0 gap-3"
-              animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      x: row.direction > 0 ? ['-50%', '0%'] : ['0%', '-50%'],
-                    }
-              }
-              transition={
-                reduceMotion
-                  ? undefined
-                  : {
-                      repeat: Infinity,
-                      repeatType: 'loop',
-                      duration: row.duration,
-                      ease: 'linear',
-                    }
-              }
-            >
-              {track.map((img, idx) => (
-                <div
-                  key={`${row.id}-${idx}`}
-                  className="relative aspect-[4/3] w-44 shrink-0 overflow-hidden rounded-xl bg-surface md:w-56"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="200px"
-                    className="object-cover grayscale transition duration-500 hover:grayscale-0"
-                  />
-                </div>
-              ))}
-            </motion.div>
-          )
-        })}
+    <div className={GRID_MOTION_CONTAINER_CLASSES} style={GRID_MOTION_MASK_STYLE}>
+      <div className={GRID_MOTION_TILT_CLASSES}>
+        {GRID_MOTION_ROWS.map((row, rowIndex) => (
+          <GridMotionRow
+            key={row.id}
+            row={row}
+            track={buildRowTrack(images, rowIndex)}
+            reduceMotion={reduceMotion}
+          />
+        ))}
       </div>
     </div>
   )

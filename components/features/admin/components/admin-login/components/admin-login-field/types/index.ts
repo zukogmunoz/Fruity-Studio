@@ -1,0 +1,1 @@
+export type { AdminLoginFieldProps } from './admin-login-field.type'

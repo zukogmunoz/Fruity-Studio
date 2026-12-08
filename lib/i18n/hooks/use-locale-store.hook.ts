@@ -1,5 +1,4 @@
 import { isLocale, locales, type Locale } from '@/lib/content'
-import { LOCALE_COOKIE } from '../constants/i18n.constant'
 
 /**
  * Subscribes to locale changes from both custom `localechange` events and cross-tab `storage` events.
@@ -16,26 +15,24 @@ export function subscribeToLocale(onStoreChange: () => void) {
   }
 }
 
+const LOCALE_STORAGE_KEY = 'fruity-locale'
+
 /**
- * Reads the current locale from the locale cookie, falling back to a default.
- * @param {Locale} initialLocale - The locale returned when the cookie is missing or invalid.
- * @returns {Locale} The locale stored in the cookie, or `initialLocale`.
+ * Reads the current locale from `localStorage`, falling back to a default.
+ * @param {Locale} initialLocale - The locale returned when storage is missing or invalid.
+ * @returns {Locale} The locale stored in `localStorage`, or `initialLocale`.
  */
 export function getLocaleSnapshot(initialLocale: Locale): Locale {
-  const value = document.cookie
-    .split('; ')
-    .find((item) => item.startsWith(`${LOCALE_COOKIE}=`))
-    ?.slice(LOCALE_COOKIE.length + 1)
-
+  const value = localStorage.getItem(LOCALE_STORAGE_KEY)
   return isLocale(value) ? value : initialLocale
 }
 
 /**
- * Persists the given locale to the locale cookie, updates `<html lang>`, and notifies listeners.
+ * Persists the given locale to `localStorage`, updates `<html lang>`, and notifies listeners.
  * @param {Locale} locale - The locale to store.
  */
 export function setLocaleCookie(locale: Locale) {
-  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`
+  localStorage.setItem(LOCALE_STORAGE_KEY, locale)
   document.documentElement.lang = locale === 'es' ? 'es-AR' : 'en'
   window.dispatchEvent(new Event('localechange'))
 }

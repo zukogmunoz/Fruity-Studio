@@ -1,25 +1,69 @@
-import { DataProps } from "../types"
-import emailjs from '@emailjs/browser'
+import { getApp, getApps, initializeApp } from 'firebase/app'
+import {
+  doc,
+  getDoc,
+  getFirestore,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+} from 'firebase/firestore'
+import { FIREBASE_CONFIG } from '@/lib/cms'
+import { createAppError, createHttpClient, ERROR_CODES } from '@/lib/http'
+import type { DataProps } from '../types'
+
+const COOLDOWN_MS = 48 * 60 * 60 * 1000
+const LOCAL_COOLDOWN_KEY = 'fruity-contact-last-sent'
+const RATE_LIMIT_MESSAGE =
+  'Ya enviaste un mensaje hace poco. Nos comunicamos con vos en menos de 48 hs.'
+
+function toDocId(email: string): string {
+  return email
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, '_')
+}
 
 /**
- * Simulates submitting contact form data asynchronously.
- * Waits for a fixed delay to mimic a network request, then logs the submitted data.
- * @param {DataProps} data - The contact form data to submit.
- * @returns {Promise<void>} A promise that resolves once the simulated submission completes.
+ * Submits the contact form to Firestore (`contact-submissions`) with a 48-hour
+ * anti-spam cooldown per email and browser.
  */
-export async function submitContact(data: DataProps) {
-  console.log('Submitting contact form data:', data)
-  await emailjs.send(
-    process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-    process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-    {
-      nombre: data.nombre,
-      email: data.email,
-      whatsapp: data.whatsapp,
-      servicio: data.servicio,
-      mensaje: data.mensaje,
-      paquete: data.paquete || 'No especificado',
-    },
-    process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-  )
+export async function submitContact(data: DataProps): Promise<void> {
+  const lastLocal = Number(localStorage.getItem(LOCAL_COOLDOWN_KEY) ?? '0')
+  if (lastLocal && Date.now() - lastLocal < COOLDOWN_MS) {
+    throw createAppError(ERROR_CODES.VALIDATION, RATE_LIMIT_MESSAGE, 429)
+  }
+  //  if (lastLocal && Date.now() - lastLocal < COOLDOWN_MS) {
+  //   throw createAppError(ERROR_CODES.VALIDATION, RATE_LIMIT_MESSAGE, 429)
+  // }
+
+  const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG)
+  const db = getFirestore(app)
+  const submissionRef = doc(db, 'contact-submissions', toDocId(data.email))
+
+  const existing = await getDoc(submissionRef)
+  if (existing.exists()) {
+    const lastSent = existing.data().lastSubmittedAt as Timestamp | undefined
+    if (lastSent && Date.now() - lastSent.toMillis() < COOLDOWN_MS) {
+      localStorage.setItem(LOCAL_COOLDOWN_KEY, String(lastSent.toMillis()))
+      throw createAppError(ERROR_CODES.VALIDATION, RATE_LIMIT_MESSAGE, 429)
+    }
+  }
+
+  await setDoc(submissionRef, {
+    nombre: data.nombre.trim(),
+    email: data.email.trim().toLowerCase(),
+    whatsapp: data.whatsapp.trim(),
+    servicio: data.servicio,
+    paquete: data.paquete ?? '',
+    mensaje: data.mensaje.trim(),
+    read: false,
+    lastSubmittedAt: serverTimestamp(),
+  })
+
+  localStorage.setItem(LOCAL_COOLDOWN_KEY, String(Date.now()))
+
+  // Dispara notificación por mail a fruitystudio.team@gmail.com sin bloquear el envío
+  void createHttpClient()
+    .post('/api/contact/notify', data)
+    .catch(() => undefined)
 }

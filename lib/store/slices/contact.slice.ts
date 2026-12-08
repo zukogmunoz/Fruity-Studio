@@ -1,26 +1,16 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { DataProps, Errors, FieldKey } from '@/components/sections/contact/types'
-import { normalizeError, type AppError } from '@/lib/http'
-import { submitContact } from '@/components/sections/contact/util'
-
-interface ContactState {
-  form: Omit<DataProps, 'paquete'>
-  errors: Errors
-  submitting: boolean
-  submitError: AppError | null
-  submitted: boolean
-}
-
-const initialForm: Omit<DataProps, 'paquete'> = {
-  nombre: '',
-  email: '',
-  whatsapp: '',
-  servicio: '',
-  mensaje: '',
-}
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import type { Errors, FieldKey } from '@/components/sections/contact/types'
+import { normalizeError } from '@/lib/http'
+import {
+  CONTACT_ERROR_MESSAGES,
+  CONTACT_INITIAL_FORM,
+  SLICE_NAMES,
+} from '../constants'
+import { submitContactThunk } from '../thunks'
+import type { ContactState, UpdateContactFieldPayload } from '../types'
 
 const initialState: ContactState = {
-  form: initialForm,
+  form: CONTACT_INITIAL_FORM,
   errors: {},
   submitting: false,
   submitError: null,
@@ -28,32 +18,13 @@ const initialState: ContactState = {
 }
 
 /**
- * Thunk asíncrono para enviar el formulario de contacto usando el cliente/servicio
- * y normalizando cualquier error a `AppError`.
- */
-export const submitContactThunk = createAsyncThunk<
-  void,
-  DataProps,
-  { rejectValue: AppError }
->('contact/submit', async (payload, { rejectWithValue }) => {
-  try {
-    await submitContact(payload)
-  } catch (error) {
-    return rejectWithValue(normalizeError(error, 'No se pudo enviar el formulario'))
-  }
-})
-
-/**
- * Slice de estado para el formulario de contacto.
+ * Global contact form slice for field values, validation errors, and async submission state.
  */
 const contactSlice = createSlice({
-  name: 'contact',
+  name: SLICE_NAMES.CONTACT,
   initialState,
   reducers: {
-    updateContactField(
-      state,
-      action: PayloadAction<{ key: Exclude<FieldKey, 'paquete'>; value: string }>,
-    ) {
+    updateContactField(state, action: PayloadAction<UpdateContactFieldPayload>) {
       state.form[action.payload.key] = action.payload.value
       delete state.errors[action.payload.key]
     },
@@ -64,7 +35,7 @@ const contactSlice = createSlice({
       delete state.errors[action.payload]
     },
     resetContactForm(state) {
-      state.form = initialForm
+      state.form = CONTACT_INITIAL_FORM
       state.errors = {}
       state.submitError = null
       state.submitted = false
@@ -87,7 +58,8 @@ const contactSlice = createSlice({
       .addCase(submitContactThunk.rejected, (state, action) => {
         state.submitting = false
         state.submitError =
-          action.payload ?? normalizeError(action.error, 'Error al enviar')
+          action.payload ??
+          normalizeError(action.error, CONTACT_ERROR_MESSAGES.GENERIC_SUBMIT)
       })
   },
 })

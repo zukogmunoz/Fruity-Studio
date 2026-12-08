@@ -125,6 +125,7 @@ export interface Dictionary {
       mensaje: string
     }
     chooseService: string
+    customService: string
     noPackage: string
     errors: {
       nombre: string
@@ -144,12 +145,6 @@ export interface Dictionary {
     where: string
     sections: string
     socials: string
-  }
-  cookies: {
-    label: string
-    message: string
-    accept: string
-    reject: string
   }
   chat: {
     open: string

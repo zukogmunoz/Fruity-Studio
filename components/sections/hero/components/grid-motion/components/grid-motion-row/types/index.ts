@@ -1,0 +1,1 @@
+export type { GridMotionRowProps } from './grid-motion.type'

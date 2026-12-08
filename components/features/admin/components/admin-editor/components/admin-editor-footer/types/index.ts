@@ -1,0 +1,1 @@
+export type { AdminEditorFooterProps } from './footer.type'

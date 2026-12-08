@@ -1,0 +1,1 @@
+export type { FieldEditorProps } from './field-editor.type'

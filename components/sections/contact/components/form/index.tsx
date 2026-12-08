@@ -50,7 +50,10 @@ export function Form({
         value={form.servicio}
         error={errors.servicio}
         placeholder={copy.chooseService}
-        options={services.map((service) => ({ value: service.id, label: service.name }))}
+        options={[
+          ...services.map((service) => ({ value: service.id, label: service.name })),
+          { value: 'custom', label: copy.customService },
+        ]}
         rowClassName={CONTACT_FIELD_ROW_CLASSES}
         labelClassName={CONTACT_LABEL_CLASSES}
         controlClassName={CONTACT_FIELD_CLASSES}

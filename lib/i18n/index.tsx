@@ -4,12 +4,9 @@ import { createContext, useCallback, useContext, useMemo, useSyncExternalStore }
 import type { Locale } from '@/lib/content'
 import { useCmsDictionaries } from '@/lib/cms/hooks'
 import { setLocaleState, useAppDispatch } from '@/lib/store'
-import { LOCALE_COOKIE } from './constants'
-import { getLocaleSnapshot, setLocaleCookie, subscribeToLocale } from './hooks'
+import { getLocaleSnapshot, subscribeToLocale } from './hooks'
 import type { LocaleContextValue, LocaleProviderProps } from './types'
 
-export { LOCALE_COOKIE }
-export * from './constants'
 export * from './hooks'
 export * from './types'
 
@@ -38,7 +35,6 @@ export function LocaleProvider({ initialLocale, children }: LocaleProviderProps)
   )
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleCookie(next)
     dispatch(setLocaleState(next))
     document.title = cmsDictionaries[next].meta.title
   }, [cmsDictionaries, dispatch])

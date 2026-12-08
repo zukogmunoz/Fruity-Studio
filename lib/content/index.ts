@@ -90,7 +90,7 @@ const es = {
     language: 'Idioma',
   },
   hero: {
-    titleBefore: 'Diseñamos cosas que',
+    titleBefore: 'Creamos cosas que',
     highlight: ['funcionan', 'se ven bien', 'se recuerdan'],
     kicker: 'Estudio creativo · Resistencia, Chaco',
     subtitle:
@@ -111,7 +111,7 @@ const es = {
     count: (n: number) => `${n} servicios`,
     items: [
       { id: 'flyers', name: 'Diseño de flyers', description: 'Piezas que frenan el scroll. Contanos tu evento y lo hacemos imposible de ignorar.' },
-      { id: 'web', name: 'Desarrollo web', description: 'Sitios rápidos, lindos y fáciles de usar. Mirá tu marca funcionando en cualquier pantalla.' },
+      { id: 'web', name: 'Desarrollo de software', description: 'Sitios rápidos, lindos y fáciles de usar. Mirá tu marca funcionando en cualquier pantalla.' },
       { id: 'redaccion', name: 'Redacción', description: 'Textos con onda y sin vueltas. Decís lo que querés decir y te entienden a la primera.' },
       { id: 'redes', name: 'Manejo de redes sociales', description: 'Planificamos, diseñamos y publicamos tu contenido de forma estratégica.' },
       { id: 'identidad', name: 'Identidad visual', description: 'Logo, paleta de colores y tipografías, desarrollados en etapas cortas. Al final tenés una imagen definida lista para usar.' },
@@ -164,7 +164,7 @@ const es = {
         items: ['Catálogo listo para recorrer y comprar', 'Checkout + pago online integrado', 'Hasta 30 productos, configurados y listos para vender', 'Cero idas y vueltas: tus clientes compran solos'],
       },
       {
-        id: 'custom-software', name: 'Software a Medida', price: 'Desde USD 300', period: 'pago único', tagline: 'Tu idea, hecha realidad',
+        id: 'custom-software', name: 'Software a Medida', price: 'USD 300', period: 'pago único', tagline: 'Tu idea, hecha realidad',
         items: ['Aplicaciones Web y Móviles', 'Funciones 100% personalizadas', 'Sistemas de gestión / Dashboards', 'Integraciones y automatizaciones', 'Soporte y actualizaciones'],
       },
     ] as Package[],
@@ -218,6 +218,7 @@ const es = {
       mensaje: 'Tengo un evento el mes que viene y necesito...',
     },
     chooseService: 'Elegí uno',
+    customService: 'Prefiero algo a medida',
     noPackage: 'Ninguno por ahora',
     errors: {
       nombre: 'Decinos cómo te llamás.',
@@ -237,12 +238,6 @@ const es = {
     where: 'Dónde estamos',
     sections: 'Secciones',
     socials: 'Redes',
-  },
-  cookies: {
-    label: 'Aviso de cookies',
-    message: 'Usamos cookies para mejorar tu experiencia en el sitio.',
-    accept: 'Aceptar',
-    reject: 'Rechazar',
   },
   chat: {
     open: 'Preguntanos',
@@ -279,7 +274,7 @@ const en: Dictionary = {
     language: 'Language',
   },
   hero: {
-    titleBefore: 'We design things that',
+    titleBefore: 'We Creamos things that',
     highlight: ['work', 'look good', 'are remembered'],
     kicker: 'Creative studio · Resistencia, Chaco',
     subtitle:
@@ -300,7 +295,7 @@ const en: Dictionary = {
     count: (n: number) => `${n} services`,
     items: [
       { id: 'flyers', name: 'Flyer design', description: 'Pieces that stop the scroll. Tell us about your event and we make it impossible to ignore.' },
-      { id: 'web', name: 'Web development', description: 'Fast, beautiful, easy-to-use sites. See your brand working on any screen.' },
+      { id: 'web', name: 'Software development', description: 'Fast, beautiful, easy-to-use sites. See your brand working on any screen.' },
       { id: 'redaccion', name: 'Copywriting', description: 'Copy with personality and no fluff. Say what you mean and get understood the first time.' },
       { id: 'redes', name: 'Social media management', description: 'We plan, design, and publish your content strategically.' },
       { id: 'identidad', name: 'Visual identity', description: 'Logo, color palette, and typography, developed in short stages. In the end, you have a defined image ready to use.' },
@@ -407,6 +402,7 @@ const en: Dictionary = {
       mensaje: 'I have an event next month and I need...',
     },
     chooseService: 'Choose one',
+    customService: 'I prefer something custom',
     noPackage: 'None for now',
     errors: {
       nombre: 'Tell us your name.',
@@ -426,12 +422,6 @@ const en: Dictionary = {
     where: 'Where we are',
     sections: 'Sections',
     socials: 'Social',
-  },
-  cookies: {
-    label: 'Cookie notice',
-    message: 'We use cookies to improve your experience on our site.',
-    accept: 'Accept',
-    reject: 'Decline',
   },
   chat: {
     open: 'Ask us',
