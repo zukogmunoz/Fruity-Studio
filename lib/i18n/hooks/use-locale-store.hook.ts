@@ -29,13 +29,24 @@ export function getLocaleSnapshot(initialLocale: Locale): Locale {
 
 /**
  * Persists the given locale to `localStorage`, updates `<html lang>`, and notifies listeners.
+ *
+ * This is the write half of the locale persistence layer. Redux (`state.ui.locale`)
+ * is the runtime source of truth for the UI; this function only makes sure the
+ * choice survives reloads and stays in sync across tabs.
+ *
  * @param {Locale} locale - The locale to store.
  */
-export function setLocaleCookie(locale: Locale) {
+export function persistLocale(locale: Locale) {
   localStorage.setItem(LOCALE_STORAGE_KEY, locale)
   document.documentElement.lang = locale === 'es' ? 'es-AR' : 'en'
   window.dispatchEvent(new Event('localechange'))
 }
+
+/**
+ * @deprecated Kept as an alias of {@link persistLocale} for backward compatibility.
+ * Despite the historical name, the locale is stored in `localStorage`, not in a cookie.
+ */
+export const setLocaleCookie = persistLocale
 
 /**
  * Returns the list of available locales.

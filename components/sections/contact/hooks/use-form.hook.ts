@@ -69,18 +69,14 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
       e.preventDefault()
       dispatch(clearContactSubmitError())
 
+      // Field validation only. The 48-hour cooldown is enforced in `submitContact`
+      // (local + Firestore) to keep persistence rules out of the UI layer.
       const nextErrors = validateContact(mergedForm, errorsCopy)
       if (Object.keys(nextErrors).length > 0) {
         dispatch(setContactErrors(nextErrors))
         return false
       }
 
-         // const nextErrors = validateContact(mergedForm, errorsCopy)
-      // if (Object.keys(nextErrors).length > 0) {
-      //   dispatch(setContactErrors(nextErrors))
-      //   return false
-      // }
-      
       const result = await dispatch(submitContactThunk(mergedForm))
       if (submitContactThunk.fulfilled.match(result)) {
         reset()

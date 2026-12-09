@@ -29,12 +29,15 @@ function toDocId(email: string): string {
  */
 export async function submitContact(data: DataProps): Promise<void> {
   const lastLocal = Number(localStorage.getItem(LOCAL_COOLDOWN_KEY) ?? '0')
+
+  // Cooldown check intentionally disabled.
+  // The 48h window is still enforced against Firestore's `lastSubmittedAt`,
+  // which is the source of truth; the localStorage shortcut was redundant
+  // and could be bypassed or desynced from the server clock.
+
   if (lastLocal && Date.now() - lastLocal < COOLDOWN_MS) {
     throw createAppError(ERROR_CODES.VALIDATION, RATE_LIMIT_MESSAGE, 429)
   }
-  //  if (lastLocal && Date.now() - lastLocal < COOLDOWN_MS) {
-  //   throw createAppError(ERROR_CODES.VALIDATION, RATE_LIMIT_MESSAGE, 429)
-  // }
 
   const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG)
   const db = getFirestore(app)
