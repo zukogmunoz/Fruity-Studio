@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
-import { getPortfolio } from '@/lib/content'
 import { useLocale } from '@/lib/i18n'
 import { getActiveItem, getFilteredItems } from '../utils'
 import type { Filter } from '../types'
@@ -12,11 +11,11 @@ import type { Filter } from '../types'
  * @returns {object} An object containing the current filter, active item, filtered items, and callback functions.
  */
 export function usePortfolioState() {
-  const { locale, t } = useLocale()
+  const { t } = useLocale()
   const [filter, setFilter] = useState<Filter>('all')
   const [activeId, setActiveId] = useState<string | null>(null)
 
-  const portfolio = useMemo(() => getPortfolio(locale), [locale])
+  const portfolio = t.portfolio.items
   const items = useMemo(() => getFilteredItems(portfolio, filter), [portfolio, filter])
   const active = useMemo(() => getActiveItem(portfolio, activeId), [portfolio, activeId])
 

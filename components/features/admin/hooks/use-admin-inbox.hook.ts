@@ -12,6 +12,7 @@ import {
   updateDoc,
 } from 'firebase/firestore'
 import { FIREBASE_CONFIG } from '@/lib/cms'
+import { ADMIN_INBOX_ERROR_TEXT } from '../components/admin-inbox/constants'
 import type { ContactMessage } from '../types'
 
 /**
@@ -22,6 +23,8 @@ export function useAdminInbox(
 ) {
   const [messages, setMessages] = useState<ContactMessage[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG)
@@ -31,14 +34,23 @@ export function useAdminInbox(
       orderBy('lastSubmittedAt', 'desc'),
     )
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const next = snapshot.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<ContactMessage, 'id'>),
-      }))
-      setMessages(next)
-      onUnreadCountChange(next.filter((m) => !m.read).length)
-    })
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const next = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<ContactMessage, 'id'>),
+        }))
+        setMessages(next)
+        onUnreadCountChange(next.filter((m) => !m.read).length)
+        setLoading(false)
+        setError(null)
+      },
+      () => {
+        setLoading(false)
+        setError(ADMIN_INBOX_ERROR_TEXT)
+      },
+    )
 
     return () => unsubscribe()
   }, [onUnreadCountChange])
@@ -52,5 +64,5 @@ export function useAdminInbox(
     }
   }, [])
 
-  return { messages, selectedId, toggleMessage }
+  return { messages, selectedId, toggleMessage, loading, error }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { Dictionary } from '@/lib/content'
 import { useLocale } from '@/lib/i18n'
 import {
@@ -27,6 +27,7 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
   const { form: fieldsForm, errors, submitting, submitError } = useAppSelector(
     (state) => state.contact,
   )
+  const [consent, setConsent] = useState(false)
 
   useEffect(() => {
     if (!selectedPackage) return
@@ -47,6 +48,15 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
     [fieldsForm, selectedPackage],
   )
 
+  // Live validity (no errors dispatched): drives the disabled state of the
+  // submit button — it only enables once every field passes and the visitor
+  // accepted the privacy policy.
+  const isValid = useMemo(
+    () => Object.keys(validateContact(mergedForm, errorsCopy)).length === 0,
+    [mergedForm, errorsCopy],
+  )
+  const canSubmit = isValid && consent
+
   const update = useCallback(
     (key: FieldKey, value: string) => {
       if (key === 'paquete') {
@@ -62,6 +72,7 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
   const reset = useCallback(() => {
     dispatch(resetContactForm())
     resetPackage()
+    setConsent(false)
   }, [dispatch, resetPackage])
 
   const handleSubmit = useCallback(
@@ -69,11 +80,23 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
       e.preventDefault()
       dispatch(clearContactSubmitError())
 
+      // Honeypot anti-bot: a filled hidden field means a bot — pretend success
+      // without persisting or notifying anything.
+      if (mergedForm.website?.trim()) {
+        return true
+      }
+
       // Field validation only. The 48-hour cooldown is enforced in `submitContact`
       // (local + Firestore) to keep persistence rules out of the UI layer.
       const nextErrors = validateContact(mergedForm, errorsCopy)
       if (Object.keys(nextErrors).length > 0) {
         dispatch(setContactErrors(nextErrors))
+        return false
+      }
+
+      // Consent gate (the submit button is already disabled without it; this
+      // covers Enter-key submits).
+      if (!consent) {
         return false
       }
 
@@ -85,7 +108,7 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
 
       return false
     },
-    [dispatch, mergedForm, errorsCopy, reset],
+    [dispatch, mergedForm, errorsCopy, reset, consent],
   )
 
   return {
@@ -93,6 +116,10 @@ export function useForm(errorsCopy: Dictionary['contact']['errors']) {
     errors,
     submitting,
     submitError,
+    consent,
+    setConsent,
+    isValid,
+    canSubmit,
     selectedPackage,
     update,
     reset,

@@ -1,20 +1,8 @@
 @import "tailwindcss";
 
+/* Dark is the default theme; the light palette only applies when the inline
+   script in the root layout sets data-theme="light" from the saved preference. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --paper: #ffffff;
-  --ink: #171717;
-  --surface: #171717;
-  --surface-foreground: #f7f7f2;
-  --muted: #f2f2f2;
-  --primary: #0012ff;
-  --primary-foreground: #ffffff;
-  --marquee-dot: var(--primary);
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   --background: #171717;
   --foreground: #f7f7f2;
   --paper: #171717;
@@ -28,6 +16,31 @@
   color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --paper: #ffffff;
+  --ink: #171717;
+  --surface: #171717;
+  --surface-foreground: #f7f7f2;
+  --muted: #f2f2f2;
+  --primary: #0012ff;
+  --primary-foreground: #ffffff;
+  --marquee-dot: var(--primary);
+  color-scheme: light;
+}
+
+/* Design tokens
+   Colors: semantic vars above (:root dark default / [data-theme=light]),
+   mapped to Tailwind utilities via @theme inline (--color-*).
+   Typography: --font-sans (body/UI), --font-display (headings), both wired
+   to the next/font variables in app/layout.tsx.
+   Spacing: Tailwind's --spacing scale (0.25rem base) drives every spacing
+   utility — no ad-hoc pixel values outside arbitrary-value exceptions.
+   Radius: sharp by default (cards/sections), fields use --radius-field,
+   pills (buttons/badges/filters) use rounded-full.
+   Shadows: --shadow-elevated (lifted surfaces) and --shadow-glow (electric
+   primary glow for primary actions/cards on hover). */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -44,6 +57,12 @@
   --font-display: var(--font-inter-tight);
 }
 
+@theme {
+  --radius-field: 0.375rem;
+  --shadow-elevated: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 20px 50px -12px rgb(0 18 255 / 0.45);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 1rem;
@@ -52,11 +71,41 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Global keyboard-focus indicator. Interactive components with their own
+     ring utility (e.g. Button's focus-visible:ring-*) override this via the
+     utilities layer, so nothing gets a doubled indicator. */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

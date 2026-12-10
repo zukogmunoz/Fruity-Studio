@@ -5,7 +5,7 @@ import type { ThemeMode, UiState } from '../types'
 
 const initialState: UiState = {
   locale: defaultLocale,
-  theme: 'light',
+  theme: 'dark',
 }
 
 /**

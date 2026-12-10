@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
-import { PORTFOLIO_GRID_CLASSES } from '../../constants'
+import { PORTFOLIO_EMPTY_CLASSES, PORTFOLIO_GRID_CLASSES } from '../../constants'
 import type { GridProps } from './types'
 import { GridItem } from '../grid-item'
 
@@ -16,7 +16,12 @@ export function Grid({
   onItemClick,
   viewLabel,
   categories,
+  emptyLabel,
 }: GridProps) {
+  if (items.length === 0) {
+    return <p className={PORTFOLIO_EMPTY_CLASSES}>{emptyLabel}</p>
+  }
+
   return (
     <LayoutGroup>
       <motion.ul layout className={PORTFOLIO_GRID_CLASSES}>

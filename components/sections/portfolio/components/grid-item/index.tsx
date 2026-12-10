@@ -9,6 +9,7 @@ import {
   PORTFOLIO_GRID_ITEM_CLASSES,
   PORTFOLIO_ITEM_ANIMATION,
 } from '../../constants'
+import { getPortfolioCover } from '@/lib/content'
 import type { GridItemProps } from './types'
 
 /** * Renders a grid item for the portfolio component.
@@ -25,6 +26,8 @@ export function GridItem({
   viewLabel,
   categoryLabel,
 }: GridItemProps) {
+  const cover = getPortfolioCover(item)
+
   return (
     <motion.li
       layout
@@ -38,8 +41,8 @@ export function GridItem({
         aria-label={viewLabel}
       >
         <Image
-          src={item.image}
-          alt={item.title}
+          src={cover.src}
+          alt={cover.alt || item.title}
           width={item.width}
           height={item.height}
           className={PORTFOLIO_CARD_IMAGE_CLASSES}

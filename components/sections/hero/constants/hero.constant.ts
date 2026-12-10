@@ -1,3 +1,6 @@
+/** Modelo 3D del hero (servido desde `public/`) */
+export const HERO_MODEL_URL = '/logo.glb'
+
 /** Easing compartido (mismo cubic-bezier que en el resto del sitio) */
 export const HERO_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -17,7 +20,7 @@ export const HERO_LAYOUT_CLASSES =
   'grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-4'
 export const HERO_LEFT_COLUMN_CLASSES = 'flex flex-col items-start gap-10 text-left py-13'
 export const HERO_MEDIA_WRAPPER_CLASSES =
-  'relative hidden aspect-[4/4.5] w-full overflow-hidden md:block lg:-mr-6 lg:min-h-[560px]'
+  'relative hidden aspect-[5/6.5] w-full overflow-hidden md:block lg:-mr-6 lg:min-h-[560px]'
 export const HERO_MEDIA_IMAGE_CLASSES =
   'object-cover grayscale transition duration-700 hover:scale-105 hover:grayscale-0'
 

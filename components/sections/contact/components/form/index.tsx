@@ -1,14 +1,21 @@
 import {
+  CONTACT_CONSENT_CHECKBOX_CLASSES,
+  CONTACT_CONSENT_LINK_CLASSES,
+  CONTACT_CONSENT_ROW_CLASSES,
+  CONTACT_CONSENT_TEXT_CLASSES,
   CONTACT_ERROR_CLASSES,
   CONTACT_FIELD_CLASSES,
   CONTACT_FIELD_ROW_CLASSES,
   CONTACT_FORM_CLASSES,
+  CONTACT_HONEYPOT_CLASSES,
   CONTACT_LABEL_CLASSES,
   CONTACT_SUBMIT_BUTTON_CLASSES,
   CONTACT_SUBMIT_WRAPPER_CLASSES,
   CONTACT_TEXTAREA_CLASSES,
 } from '../../constants'
 import {
+  Checkbox,
+  Link,
   SelectField,
   SubmitButton,
   TextareaField,
@@ -25,6 +32,9 @@ export function Form({
   errors,
   selectedPackage,
   submitting,
+  consent,
+  canSubmit,
+  onConsentChange,
   onUpdate,
   onSubmit,
 }: FormProps) {
@@ -32,6 +42,19 @@ export function Form({
 
   return (
     <form onSubmit={onSubmit} noValidate className={CONTACT_FORM_CLASSES}>
+      {/* Honeypot anti-bot: offscreen field bots fill, humans never see it. */}
+      <div aria-hidden="true" className={CONTACT_HONEYPOT_CLASSES}>
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website ?? ''}
+          onChange={(event) => onUpdate('website', event.target.value)}
+        />
+      </div>
       {textFields.map((field) => (
         <TextField
           key={field.fieldKey}
@@ -91,8 +114,25 @@ export function Form({
         onChange={(value) => onUpdate('mensaje', value)}
       />
 
+      <div className={CONTACT_CONSENT_ROW_CLASSES}>
+        <Checkbox
+          id="contact-consent"
+          checked={consent}
+          onChange={(event) => onConsentChange(event.target.checked)}
+          className={CONTACT_CONSENT_CHECKBOX_CLASSES}
+        />
+        <label htmlFor="contact-consent" className={CONTACT_CONSENT_TEXT_CLASSES}>
+          {copy.consentBefore}{' '}
+          <Link href="/privacy" className={CONTACT_CONSENT_LINK_CLASSES}>
+            {copy.privacyLink}
+          </Link>{' '}
+          {copy.consentAfter}
+        </label>
+      </div>
+
       <SubmitButton
         submitting={submitting}
+        disabled={!canSubmit}
         submitLabel={copy.submit}
         sendingLabel={copy.sending}
         wrapperClassName={CONTACT_SUBMIT_WRAPPER_CLASSES}

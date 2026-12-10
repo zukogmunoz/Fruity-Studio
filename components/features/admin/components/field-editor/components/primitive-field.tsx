@@ -1,6 +1,6 @@
 'use client'
 
-import { Input, Textarea } from '@/components/ui'
+import { Checkbox, Input, Textarea } from '@/components/ui'
 import { ADMIN_INPUT_CLASSES } from '../../../constants'
 import {
   FIELD_EDITOR_LABEL_CLASSES,
@@ -34,11 +34,9 @@ export function PrimitiveField({
   if (typeof value === 'boolean') {
     return (
       <label className="flex items-center gap-2 text-sm font-medium">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={value}
           onChange={(e) => onChange(e.target.checked)}
-          className="size-4 accent-primary"
         />
         <span className="capitalize">{label}</span>
       </label>

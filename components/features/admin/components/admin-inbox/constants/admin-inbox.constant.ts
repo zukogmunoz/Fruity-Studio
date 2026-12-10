@@ -30,9 +30,17 @@ export const ADMIN_INBOX_DETAILS_LABEL_CLASSES = 'font-semibold'
 export const ADMIN_INBOX_MESSAGE_BODY_CLASSES =
   'whitespace-pre-wrap rounded-xl bg-mist/50 p-3'
 
+export const ADMIN_INBOX_ERROR_CLASSES =
+  'rounded-3xl border border-red-600/40 bg-red-600/10 p-8 text-center text-sm font-semibold text-red-600'
+
+export const ADMIN_INBOX_LOADING_CLASSES = 'flex flex-col gap-3'
+
 /** Strings hardcodeados (si algún día pasas a i18n, muévelos ahí) */
 export const ADMIN_INBOX_EMPTY_TEXT =
   'Todavía no llegaron mensajes desde el formulario de contacto.'
+export const ADMIN_INBOX_ERROR_TEXT =
+  'No se pudieron cargar los mensajes. Revisá tu conexión e intentá de nuevo.'
+export const ADMIN_INBOX_LOADING_TEXT = 'Cargando mensajes…'
 export const ADMIN_INBOX_UNREAD_LABEL = 'No leído'
 export const ADMIN_INBOX_WHATSAPP_LABEL = 'WhatsApp'
 export const ADMIN_INBOX_PACKAGE_LABEL = 'Paquete'

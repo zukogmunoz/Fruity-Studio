@@ -12,6 +12,7 @@ export const EDITABLE_SECTIONS: EditableSection[] = [
   { key: 'contact', label: 'Contacto' },
   { key: 'contactInfo', label: 'Email y WhatsApp' },
   { key: 'footer', label: 'Footer' },
+  { key: 'legal', label: 'Privacidad y Términos' },
   { key: 'nav', label: 'Navegación' },
   { key: 'meta', label: 'SEO / Meta' },
 ]

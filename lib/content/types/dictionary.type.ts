@@ -3,16 +3,32 @@ import type {
   NavLink,
   Package,
   PortfolioCategory,
+  PortfolioItem,
   Service,
   SocialLink,
   TeamMember,
 } from './content.type'
 
 /**
+ * LegalDocumentProps interface defines a legal page (privacy policy or terms
+ * of use) as a titled document with an intro and headed sections.
+ * @property {string} title - Page title.
+ * @property {string} updatedAt - Last-updated label shown under the title.
+ * @property {string} intro - Opening paragraph.
+ * @property {{ heading: string; body: string[] }[]} sections - Document sections, each with a heading and paragraphs.
+ */
+export interface LegalDocumentProps {
+  title: string
+  updatedAt: string
+  intro: string
+  sections: { heading: string; body: string[] }[]
+}
+
+/**
  * Dictionary interface defines the full localized content structure for the site.
  * @property {Object} meta - Page metadata (title and description).
  * @property {Object} nav - Navigation labels, links, menu controls, and language label.
- * @property {Object} hero - Hero section copy, CTAs, and images.
+ * @property {Object} hero - Hero section copy and CTAs (the 3D media is code, not content).
  * @property {string[]} marquee - Marquee text items.
  * @property {Object} services - Services section copy, localized count formatter, and items.
  * @property {Object} packages - Packages section copy, featured badge, CTA, and items.
@@ -43,7 +59,6 @@ export interface Dictionary {
     subtitle: string
     primaryCta: string
     secondaryCta: string
-    images: ImageItem[]
   }
   marquee: string[]
   services: {
@@ -84,7 +99,11 @@ export interface Dictionary {
     all: string
     view: (title: string) => string
     close: string
+    previous: string
+    next: string
     categories: Record<PortfolioCategory, string>
+    items: PortfolioItem[]
+    empty: string
   }
   team: {
     kicker: string
@@ -141,11 +160,16 @@ export interface Dictionary {
     submit: string
     sending: string
     success: string
+    consentBefore: string
+    privacyLink: string
+    consentAfter: string
   }
   footer: {
     where: string
     sections: string
     socials: string
+    privacy: string
+    terms: string
   }
   chat: {
     open: string
@@ -159,5 +183,10 @@ export interface Dictionary {
     suggestions: string[]
     you: string
     bot: string
+  }
+  legal: {
+    back: string
+    privacy: LegalDocumentProps
+    terms: LegalDocumentProps
   }
 }

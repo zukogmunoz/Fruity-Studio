@@ -11,4 +11,6 @@ export type { PortfolioItem }
 export interface FigureProps {
   item: PortfolioItem
   categoryLabel: string
+  previousLabel: string
+  nextLabel: string
 }

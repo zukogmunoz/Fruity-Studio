@@ -46,20 +46,26 @@ export type Package = {
 export type PortfolioCategory = 'flyers' | 'web' | 'foto' | 'video' | 'identidad'
 
 /**
- * PortfolioItem type defines a portfolio project.
+ * PortfolioItem type defines a portfolio project as a small gallery:
+ * the grid shows the cover (`images[0]`) and opening the item shows a
+ * carousel with every image, the title, and the description.
  * @property {string} id - Unique identifier.
  * @property {string} title - Project title.
  * @property {PortfolioCategory} category - Project category.
- * @property {string} image - Image source URL.
- * @property {number} width - Image width in pixels.
- * @property {number} height - Image height in pixels.
+ * @property {string} description - Project description shown in the lightbox.
+ * @property {ImageItem[]} images - Project images; the first one is the cover.
+ * @property {string} [image] - Legacy single-cover URL kept for old remote data; superseded by `images[0]`.
+ * @property {number} width - Cover image width in pixels.
+ * @property {number} height - Cover image height in pixels.
  * @property {number} year - Project year.
  */
 export type PortfolioItem = {
   id: string
   title: string
   category: PortfolioCategory
-  image: string
+  description: string
+  images: ImageItem[]
+  image?: string
   width: number
   height: number
   year: number

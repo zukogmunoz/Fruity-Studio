@@ -19,6 +19,8 @@ export function Lightbox({
   onClose,
   closeLabel,
   categoryLabel,
+  previousLabel,
+  nextLabel,
 }: LightboxProps) {
   useLightboxEffects(Boolean(item), onClose)
 
@@ -36,7 +38,13 @@ export function Lightbox({
           onClick={onClose}
         >
           <CloseButton onClose={onClose} closeLabel={closeLabel} />
-          <Figure item={item} categoryLabel={categoryLabel} />
+          <Figure
+            key={item.id}
+            item={item}
+            categoryLabel={categoryLabel}
+            previousLabel={previousLabel}
+            nextLabel={nextLabel}
+          />
         </motion.div>
       )}
     </AnimatePresence>

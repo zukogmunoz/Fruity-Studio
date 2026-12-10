@@ -14,4 +14,6 @@ export interface LightboxProps {
   onClose: () => void
   closeLabel: string
   categoryLabel: string
+  previousLabel: string
+  nextLabel: string
 }

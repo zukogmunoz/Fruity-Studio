@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
  */
 export function Link({ className, children, ...props }: LinkProps) {
   return (
-    <a className={cn(className)} {...props}>
+    <a className={cn('active:opacity-70', className)} {...props}>
       {children}
     </a>
   )

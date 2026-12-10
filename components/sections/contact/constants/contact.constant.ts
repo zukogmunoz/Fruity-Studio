@@ -32,7 +32,7 @@ export const CONTACT_LABEL_CLASSES =
   'pt-3 text-sm font-semibold uppercase tracking-[0.1em]'
 
 export const CONTACT_FIELD_CLASSES =
-  'w-full rounded-md border appearance-none border-ink/20 bg-paper px-4 py-3 pr-10 text-base text-ink placeholder:text-ink/35 outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10 aria-[invalid=true]:border-red-600'
+  'w-full rounded-md border appearance-none border-ink/20 bg-paper px-4 py-3 pr-10 text-base text-ink placeholder:text-ink/35 outline-none transition hover:border-ink/40 focus:border-ink focus:ring-2 focus:ring-ink/10 aria-[invalid=true]:border-red-600 disabled:cursor-not-allowed disabled:opacity-60'
 
 export const CONTACT_TEXTAREA_CLASSES = `${CONTACT_FIELD_CLASSES} resize-y`
 
@@ -41,7 +41,21 @@ export const CONTACT_ERROR_CLASSES = 'mt-2 text-sm font-semibold text-red-600'
 export const CONTACT_SUBMIT_WRAPPER_CLASSES = 'sm:pl-[11.5rem]'
 
 export const CONTACT_SUBMIT_BUTTON_CLASSES =
-  'flex w-full items-center justify-center gap-3 rounded-full bg-primary px-10 py-4 font-semibold uppercase text-primary-foreground transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-64'
+  'flex w-full items-center justify-center gap-3 rounded-full bg-primary px-10 py-4 font-semibold uppercase text-primary-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-64'
+
+/** Honeypot anti-bot: visually offscreen, skipped by keyboard users. */
+export const CONTACT_HONEYPOT_CLASSES =
+  'pointer-events-none absolute -left-[10000px] top-auto h-0 w-0 overflow-hidden'
+
+export const CONTACT_CONSENT_ROW_CLASSES = 'flex items-start gap-3 sm:pl-[11.5rem]'
+
+/** Layout-only tweak: the `Checkbox` UI component owns the appearance. */
+export const CONTACT_CONSENT_CHECKBOX_CLASSES = 'mt-1'
+
+export const CONTACT_CONSENT_TEXT_CLASSES = 'text-sm leading-relaxed text-ink/70'
+
+export const CONTACT_CONSENT_LINK_CLASSES =
+  'font-semibold underline underline-offset-4 transition-colors hover:bg-primary hover:text-primary-foreground'
 
 export const CONTACT_TOAST_WRAPPER_CLASSES =
   'pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4'

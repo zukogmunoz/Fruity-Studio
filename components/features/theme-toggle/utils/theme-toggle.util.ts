@@ -9,16 +9,18 @@ import type { Theme } from '../types'
  * Reads the active theme from the `data-theme` attribute on `document.documentElement`.
  */
 export function getThemeSnapshot(): Theme {
-  return document.documentElement.dataset.theme === THEME_VALUES.DARK
-    ? THEME_VALUES.DARK
-    : THEME_VALUES.LIGHT
+  // Dark is the default: only an explicit `data-theme="light"` (set from the
+  // saved preference by the inline script in the root layout) opts into light.
+  return document.documentElement.dataset.theme === THEME_VALUES.LIGHT
+    ? THEME_VALUES.LIGHT
+    : THEME_VALUES.DARK
 }
 
 /**
  * Returns the default theme used during server-side rendering.
  */
 export function getServerThemeSnapshot(): Theme {
-  return THEME_VALUES.LIGHT
+  return THEME_VALUES.DARK
 }
 
 /**

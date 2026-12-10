@@ -6,6 +6,7 @@ import {
   serverTimestamp,
   setDoc,
   Timestamp,
+  type DocumentSnapshot,
 } from 'firebase/firestore'
 import { FIREBASE_CONFIG } from '@/lib/cms'
 import { createAppError, createHttpClient, ERROR_CODES } from '@/lib/http'
@@ -16,11 +17,26 @@ const LOCAL_COOLDOWN_KEY = 'fruity-contact-last-sent'
 const RATE_LIMIT_MESSAGE =
   'Ya enviaste un mensaje hace poco. Nos comunicamos con vos en menos de 48 hs.'
 
-function toDocId(email: string): string {
-  return email
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9._-]/g, '_')
+/**
+ * Derives the Firestore document ID from the sender's email as a SHA-256 hex
+ * digest, so the raw address never shows up in (potentially shared/logged)
+ * document identifiers. Falls back to a sanitized email when WebCrypto is
+ * unavailable (non-secure contexts other than localhost).
+ */
+async function toDocId(email: string): Promise<string> {
+  const normalized = email.trim().toLowerCase()
+
+  try {
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(normalized),
+    )
+    return Array.from(new Uint8Array(digest))
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('')
+  } catch {
+    return normalized.replace(/[^a-z0-9._-]/g, '_')
+  }
 }
 
 /**
@@ -41,10 +57,20 @@ export async function submitContact(data: DataProps): Promise<void> {
 
   const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG)
   const db = getFirestore(app)
-  const submissionRef = doc(db, 'contact-submissions', toDocId(data.email))
+  const submissionRef = doc(db, 'contact-submissions', await toDocId(data.email))
 
-  const existing = await getDoc(submissionRef)
-  if (existing.exists()) {
+  // Public reads are denied by the security rules (only admins can read
+  // submissions), so this cooldown pre-check may be rejected — treat a
+  // denied read as "no previous submission" and let the local cooldown and
+  // the write-side validation in the rules take over.
+  let existing: DocumentSnapshot | null = null
+  try {
+    existing = await getDoc(submissionRef)
+  } catch {
+    existing = null
+  }
+
+  if (existing?.exists()) {
     const lastSent = existing.data().lastSubmittedAt as Timestamp | undefined
     if (lastSent && Date.now() - lastSent.toMillis() < COOLDOWN_MS) {
       localStorage.setItem(LOCAL_COOLDOWN_KEY, String(lastSent.toMillis()))

@@ -5,6 +5,7 @@
  * @property {string} servicio - The service selected by the contact.
  * @property {string} paquete - The package selected by the contact.
  * @property {string} mensaje - The message provided by the contact.
+ * @property {string} [website] - Honeypot field: must stay empty; bots that fill it are silently ignored.
  */
 export interface DataProps {
   nombre: string
@@ -13,4 +14,5 @@ export interface DataProps {
   servicio: string
   paquete: string
   mensaje: string
+  website?: string
 }

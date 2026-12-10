@@ -32,6 +32,7 @@ export function Portfolio() {
         onItemClick={openLightbox}
         viewLabel={copy.view}
         categories={copy.categories}
+        emptyLabel={copy.empty}
       />
 
       <Lightbox
@@ -39,6 +40,8 @@ export function Portfolio() {
         onClose={closeLightbox}
         closeLabel={copy.close}
         categoryLabel={active ? copy.categories[active.category] : ''}
+        previousLabel={copy.previous}
+        nextLabel={copy.next}
       />
     </section>
   )

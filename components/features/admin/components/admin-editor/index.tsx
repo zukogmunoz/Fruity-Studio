@@ -1,6 +1,6 @@
 'use client'
 
-import { useAdminEditor } from '../../hooks'
+import { useAdminEditor, useAdminInbox } from '../../hooks'
 import { AdminInbox } from '../admin-inbox'
 import { FieldEditor } from '../field-editor'
 import {
@@ -45,6 +45,10 @@ export function AdminEditor({
     handleSave,
   } = useAdminEditor()
 
+  // The inbox subscription lives here (not inside the inbox tab) so the
+  // unread badge in the header stays up to date whatever tab is active.
+  const inbox = useAdminInbox(setUnreadCount)
+
   return (
     <div className="min-h-screen bg-paper px-4 py-6 text-ink md:px-8">
       <AdminEditorHeader
@@ -59,7 +63,7 @@ export function AdminEditor({
 
       <div className="mx-auto flex max-w-4xl flex-col gap-6">
         {activeTab === 'inbox' ? (
-          <AdminInbox onUnreadCountChange={setUnreadCount} />
+          <AdminInbox {...inbox} />
         ) : (
           <>
             <AdminEditorSections

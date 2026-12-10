@@ -14,6 +14,7 @@ import type { SubmitButtonProps } from './types'
  */
 export function SubmitButton({
   submitting,
+  disabled = false,
   submitLabel,
   sendingLabel,
   className,
@@ -23,7 +24,7 @@ export function SubmitButton({
     <div className={wrapperClassName}>
       <Button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || disabled}
         variant="primary"
         size="lg"
         className={className}

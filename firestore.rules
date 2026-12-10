@@ -8,13 +8,16 @@
 //   - Dynamic localized site content managed by authorized admins.
 //
 // Collection: contact-submissions
-// Document ID: {submissionId}
-// Fields:
+// Document ID: {submissionId} — SHA-256 hex digest of the sender's email
+// (64 lowercase hex chars); the raw email never appears in the ID.
+// Fields (exact set — no extras allowed from public clients):
 //   - nombre: string (required, 1..120 chars)
-//   - email: string (required, 1..200 chars)
-//   - whatsapp: string (required, 0..50 chars)
-//   - servicio: string (required, 0..80 chars)
+//   - email: string (required, 1..200 chars, email-shaped)
+//   - whatsapp: string (required, 1..50 chars, phone-shaped)
+//   - servicio: string (required, 1..80 chars)
+//   - paquete: string (required, 0..80 chars, may be empty)
 //   - mensaje: string (required, 1..2000 chars)
+//   - read: boolean (required, must be false on public writes)
 //   - lastSubmittedAt: timestamp (required, must equal request.time)
 //
 // ===============================================================
@@ -43,12 +46,16 @@ service cloud.firestore {
     }
 
     function isValidContactSubmission() {
-      return request.resource.data.keys().hasAll([
+      // Exact field set: blocks smuggled extras (e.g. a forged `read: true`
+      // or any ad-hoc field a tampered client might try to inject).
+      return request.resource.data.keys().hasOnly([
           'nombre',
           'email',
           'whatsapp',
           'servicio',
+          'paquete',
           'mensaje',
+          'read',
           'lastSubmittedAt'
         ])
         && request.resource.data.nombre is string
@@ -57,13 +64,21 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() > 0
         && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
         && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.size() > 0
         && request.resource.data.whatsapp.size() <= 50
+        && request.resource.data.whatsapp.matches('^[0-9+() -]+$')
         && request.resource.data.servicio is string
+        && request.resource.data.servicio.size() > 0
         && request.resource.data.servicio.size() <= 80
+        && request.resource.data.paquete is string
+        && request.resource.data.paquete.size() <= 80
         && request.resource.data.mensaje is string
         && request.resource.data.mensaje.size() > 0
         && request.resource.data.mensaje.size() <= 2000
+        && request.resource.data.read is bool
+        && request.resource.data.read == false
         && request.resource.data.lastSubmittedAt == request.time;
     }
 
@@ -77,9 +92,14 @@ service cloud.firestore {
     }
 
     match /contact-submissions/{submissionId} {
-      allow get: if true;
-      allow list: if isAdmin();
-      allow create, update: if isValidContactSubmission() || isAdmin();
+      // Reads are admin-only: submissions hold personal data (email,
+      // WhatsApp, message) and must never be readable by the public.
+      allow get, list: if isAdmin();
+      // Public writes only against a hashed (SHA-256 hex) document ID and
+      // only with the exact, validated field set above. Admins bypass so the
+      // panel can still mark messages as read on legacy documents.
+      allow create, update: if isAdmin()
+        || (submissionId.matches('^[a-f0-9]{64}$') && isValidContactSubmission());
       allow delete: if isAdmin();
     }
 

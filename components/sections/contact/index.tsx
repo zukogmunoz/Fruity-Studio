@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLocale } from "@/lib/i18n";
 import { FadeUp } from "@/components/shared/fade-up";
 import { Heading, Toast } from "@/components/ui";
@@ -31,6 +32,9 @@ export function Contact() {
     submitting,
     submitError,
     selectedPackage,
+    consent,
+    setConsent,
+    canSubmit,
     update,
     onSubmit,
     toast,
@@ -43,10 +47,18 @@ export function Contact() {
 
   return (
     <section id={CONTACT_SECTION_ID} className={CONTACT_SECTION_CLASSES}>
-      <FadeUp>
+      <FadeUp className="flex items-center gap-4 mb-8 justify-between">
         <Heading as="h2" className={CONTACT_TITLE_CLASSES}>
           {c.title}
         </Heading>
+        <Image
+          src="/logo.png"
+          alt=""
+          width={254}
+          height={254}
+          priority
+          className="w-20 h-20 object-contain invert"
+        />
       </FadeUp>
 
       <div className={CONTACT_LAYOUT_CLASSES}>
@@ -63,6 +75,9 @@ export function Contact() {
             errors={errors}
             selectedPackage={selectedPackage}
             submitting={submitting}
+            consent={consent}
+            canSubmit={canSubmit}
+            onConsentChange={setConsent}
             onUpdate={update}
             onSubmit={onSubmit}
           />

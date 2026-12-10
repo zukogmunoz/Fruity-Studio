@@ -22,6 +22,9 @@ export const PORTFOLIO_FILTER_BUTTON_BASE_CLASSES =
 export const PORTFOLIO_FILTER_BUTTON_ACTIVE_CLASSES = 'bg-primary text-primary-foreground'
 export const PORTFOLIO_FILTER_BUTTON_INACTIVE_CLASSES = 'bg-mist text-ink hover:bg-primary hover:text-primary-foreground'
 
+export const PORTFOLIO_EMPTY_CLASSES =
+  'rounded-3xl border border-ink/15 p-8 text-center text-sm text-ink/60'
+
 export const PORTFOLIO_GRID_CLASSES =
   'columns-1 gap-2 sm:columns-2 lg:columns-3'
 

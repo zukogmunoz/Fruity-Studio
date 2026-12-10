@@ -9,4 +9,4 @@ export type {
   SocialLink,
   TeamMember,
 } from './content.type'
-export type { Dictionary } from './dictionary.type'
+export type { Dictionary, LegalDocumentProps } from './dictionary.type'

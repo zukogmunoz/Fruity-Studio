@@ -4,6 +4,7 @@ import { Inter, Inter_Tight } from 'next/font/google'
 import { defaultLocale, dictionaries } from '@/lib/content'
 import { LocaleProvider } from '@/lib/i18n'
 import { StoreProvider } from '@/lib/store'
+import GlowCursor from '@/components/animated/GlowCursor'
 import './globals.css'
 
 const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tight' })
@@ -20,8 +21,8 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
-  colorScheme: 'light',
+  themeColor: '#171717',
+  colorScheme: 'light dark',
 }
 
 export default function RootLayout({
@@ -34,16 +35,36 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try { const savedTheme = localStorage.getItem('fruity-theme'); const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = theme; document.documentElement.style.colorScheme = theme; } catch (_) {}`,
+            __html: `try { const savedTheme = localStorage.getItem('fruity-theme'); const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark'; document.documentElement.dataset.theme = theme; document.documentElement.style.colorScheme = theme; } catch (_) {}`,
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased overflow-x-hidden relative">
         <Suspense>
           <StoreProvider>
             <LocaleProvider initialLocale={defaultLocale}>{children}</LocaleProvider>
           </StoreProvider>
         </Suspense>
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            pointerEvents: 'none',
+            zIndex: 2,
+            overflow: 'hidden',
+          }}
+        >
+          <GlowCursor
+            color="#0012ff"
+            intensity={1.3}
+            trailWidth={3}
+            linger={1.4}
+            glow={1.2}
+            clickBurst
+            theme="dark"
+          />
+        </div>
       </body>
     </html>
   )

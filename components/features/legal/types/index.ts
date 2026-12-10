@@ -1,0 +1,1 @@
+export type { LegalDocumentComponentProps } from './legal-document.type'

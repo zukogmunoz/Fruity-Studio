@@ -48,6 +48,15 @@ export function Footer() {
           <Socials label={t.footer.socials} socials={t.socials.links} />
         </div>
 
+        <nav aria-label="Legal" className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <Link href="/privacy" className={FOOTER_LINK_CLASSES}>
+            {t.footer.privacy}
+          </Link>
+          <Link href="/terms" className={FOOTER_LINK_CLASSES}>
+            {t.footer.terms}
+          </Link>
+        </nav>
+
         <Brand name={FOOTER_BRAND_NAME} copyright={FOOTER_COPYRIGHT} />
       </div>
     </footer>

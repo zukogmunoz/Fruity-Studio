@@ -1,23 +1,45 @@
-import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
+import { getPortfolioImages } from '@/lib/content'
 import {
-  LIGHTBOX_CAPTION_BADGE_CLASSES,
-  LIGHTBOX_CAPTION_CLASSES,
-  LIGHTBOX_CAPTION_TITLE_CLASSES,
+  LIGHTBOX_CAROUSEL_CLASSES,
   LIGHTBOX_FIGURE_CLASSES,
   LIGHTBOX_FIGURE_TRANSITION,
-  LIGHTBOX_IMAGE_CLASSES,
 } from '../../constants'
+import { Caption, Controls, Slide } from './components'
+import { useFigureCarousel, useGalleryPreload, useLoadedImages } from './hooks'
 import type { FigureProps } from './types'
 
 /**
- * Figure component renders an image with a caption for the lightbox.
+ * Figure component renders the lightbox gallery of a portfolio item as an
+ * Instagram-style carousel: the item's images can be navigated with arrows,
+ * keyboard, dots, or touch swipe, while the title, category badge, and
+ * description stay fixed below the image.
+ *
+ * Navigation state lives in `useFigureCarousel`, gallery preloading in
+ * `useGalleryPreload`, and per-photo load tracking in `useLoadedImages`.
+ * The slide, overlay controls, and caption are separate subcomponents under
+ * `./components`.
+ *
+ * @component
  * @param {FigureProps} props - Props for the Figure component.
- * @returns {JSX.Element} The rendered Figure component.
- * @property {PortfolioItem} props.item - The portfolio item containing image and metadata.
+ * @property {PortfolioItem} props.item - The portfolio item containing the gallery and metadata.
  * @property {string} props.categoryLabel - Label for the category of the portfolio item.
+ * @property {string} props.previousLabel - Accessible label for the previous-image button.
+ * @property {string} props.nextLabel - Accessible label for the next-image button.
  */
-export function Figure({ item, categoryLabel }: FigureProps) {
+export function Figure({ item, categoryLabel, previousLabel, nextLabel }: FigureProps) {
+  const images = getPortfolioImages(item)
+  const { index, direction, goTo, goNext, goPrevious, onTouchStart, onTouchEnd } =
+    useFigureCarousel(images)
+  useGalleryPreload(images)
+  const { isLoaded, markLoaded } = useLoadedImages()
+
+  const current = images[index] ?? images[0]
+  if (!current) return null
+
+  const hasMultiple = images.length > 1
+  const isCurrentLoaded = isLoaded(current.src)
+
   return (
     <motion.figure
       initial={{ opacity: 0, y: 20 }}
@@ -27,19 +49,39 @@ export function Figure({ item, categoryLabel }: FigureProps) {
       className={LIGHTBOX_FIGURE_CLASSES}
       onClick={(e) => e.stopPropagation()}
     >
-      <Image
-        src={item.image}
-        alt={item.title}
-        width={item.width}
-        height={item.height}
-        className={LIGHTBOX_IMAGE_CLASSES}
-      />
-      <figcaption className={LIGHTBOX_CAPTION_CLASSES}>
-        <span className={LIGHTBOX_CAPTION_TITLE_CLASSES}>{item.title}</span>
-        <span className={LIGHTBOX_CAPTION_BADGE_CLASSES}>
-          {categoryLabel} · {item.year}
-        </span>
-      </figcaption>
+      <div
+        aria-busy={!isCurrentLoaded}
+        className={LIGHTBOX_CAROUSEL_CLASSES}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        <AnimatePresence mode="wait" initial={false} custom={direction}>
+          <Slide
+            key={index}
+            image={current}
+            title={item.title}
+            width={item.width}
+            height={item.height}
+            direction={direction}
+            isLoaded={isCurrentLoaded}
+            onLoaded={markLoaded}
+          />
+        </AnimatePresence>
+
+        {hasMultiple && (
+          <Controls
+            index={index}
+            images={images}
+            previousLabel={previousLabel}
+            nextLabel={nextLabel}
+            onPrevious={goPrevious}
+            onNext={goNext}
+            onSelect={goTo}
+          />
+        )}
+      </div>
+
+      <Caption item={item} categoryLabel={categoryLabel} />
     </motion.figure>
   )
 }
