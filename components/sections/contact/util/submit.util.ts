@@ -91,16 +91,18 @@ export async function submitContact(data: DataProps): Promise<void> {
 
   localStorage.setItem(LOCAL_COOLDOWN_KEY, String(Date.now()))
 
-  // Notifica por mail a fruitystudio.team@gmail.com. La consulta ya está
-  // guardada en Firestore, así que si el aviso falla no se bloquea el envío:
-  // el error queda registrado en los logs del servidor (ver /api/contact/notify).
-  // Se espera la respuesta (con el timeout del cliente HTTP) en vez de disparar
-  // la petición y olvidarse, para que el aviso no se pierda si el usuario
-  // navega enseguida.
-  try {
-    await createHttpClient().post('/api/contact/notify', data)
-  } catch {
-    // Intencionalmente ignorado del lado del cliente: el guardado en Firestore
-    // ya es la fuente de verdad y la bandeja del admin lo muestra igual.
+  // Aviso por mail (opcional): GitHub Pages es estático y no tiene servidor,
+  // así que el notify solo se llama si hay un endpoint externo configurado
+  // en NEXT_PUBLIC_CONTACT_NOTIFY_URL (ver server/contact-notify/). La
+  // consulta ya está guardada en Firestore, así que si el aviso falla no se
+  // bloquea el envío: el mensaje queda igual en la bandeja del admin.
+  const notifyUrl = process.env.NEXT_PUBLIC_CONTACT_NOTIFY_URL
+  if (notifyUrl) {
+    try {
+      await createHttpClient().post(notifyUrl, data)
+    } catch {
+      // Intencionalmente ignorado del lado del cliente: el guardado en Firestore
+      // ya es la fuente de verdad y la bandeja del admin lo muestra igual.
+    }
   }
 }

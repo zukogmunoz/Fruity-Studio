@@ -1,3 +1,8 @@
+// Handler preservado fuera de `app/` porque GitHub Pages es estático y no
+// admite Route Handlers dinámicos. Para reactivar el aviso por mail en un
+// hosting con servidor, volver a ubicarlo en `app/api/contact/notify/route.ts`
+// (o desplegarlo como función serverless) y apuntar
+// NEXT_PUBLIC_CONTACT_NOTIFY_URL a ese endpoint desde el cliente.
 import { NextResponse } from 'next/server'
 import { isContactNotifyPayload, sendContactNotification } from '@/components/sections/contact/notify'
 import { normalizeError } from '@/lib/http'
