@@ -2,8 +2,14 @@
 
 import { useLocale } from '@/lib/i18n'
 import { SectionHeading } from '@/components/shared/section-heading'
-import { SERVICES_SECTION_ID, SERVICES_LIST_CLASSES } from './constants'
+import {
+  SERVICES_SECTION_ID,
+  SERVICES_LIST_CLASSES,
+  SERVICES_CONTACT_HREF,
+  SERVICES_CTA_WRAPPER_CLASSES,
+} from './constants'
 import { ListItem } from './components'
+import { Link, buttonVariants } from '@/components/ui'
 
 /** * Services component renders a section displaying a list of services.
  * It includes a heading and a list of service items, each represented by a ListItem component.
@@ -25,6 +31,14 @@ export function Services() {
           <ListItem key={service.id} service={service} index={i} />
         ))}
       </ul>
+      <div className={SERVICES_CTA_WRAPPER_CLASSES}>
+        <Link
+          href={SERVICES_CONTACT_HREF}
+          className={buttonVariants({ variant: 'primary', size: 'lg' })}
+        >
+          {services.cta}
+        </Link>
+      </div>
     </section>
   )
 }

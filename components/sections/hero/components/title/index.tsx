@@ -26,7 +26,6 @@ export function Title({ titleBefore, highlight }: TitleProps) {
       className={HERO_TITLE_CLASSES}
     >
       {titleBefore}{' '}
-      {/* El texto destacado se anima e intercala con efecto Text Scramble */}
       <SelectionHighlight delay={0.1} duration={0.45}>
         {currentWord}
       </SelectionHighlight>

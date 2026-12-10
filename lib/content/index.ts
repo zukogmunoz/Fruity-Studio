@@ -109,8 +109,9 @@ const es = {
     kicker: 'Lo que hacemos',
     title: 'Servicios',
     count: (n: number) => `${n} servicios`,
+    cta: 'Quiero más información',
     items: [
-      { id: 'flyers', name: 'Diseño de flyers', description: 'Piezas que frenan el scroll. Contanos tu evento y lo hacemos imposible de ignorar.' },
+      { id: 'flyers', name: 'Diseño de flyers', description: 'Piezas que frenan el scroll. Contanos tu proyecto y lo hacemos imposible de ignorar.' },
       { id: 'web', name: 'Desarrollo de software', description: 'Sitios rápidos, lindos y fáciles de usar. Mirá tu marca funcionando en cualquier pantalla.' },
       { id: 'redaccion', name: 'Redacción', description: 'Textos con onda y sin vueltas. Decís lo que querés decir y te entienden a la primera.' },
       { id: 'redes', name: 'Manejo de redes sociales', description: 'Planificamos, diseñamos y publicamos tu contenido de forma estratégica.' },
@@ -274,7 +275,7 @@ const en: Dictionary = {
     language: 'Language',
   },
   hero: {
-    titleBefore: 'We Creamos things that',
+    titleBefore: 'We design things that',
     highlight: ['work', 'look good', 'are remembered'],
     kicker: 'Creative studio · Resistencia, Chaco',
     subtitle:
@@ -293,8 +294,9 @@ const en: Dictionary = {
     kicker: 'What we do',
     title: 'Services',
     count: (n: number) => `${n} services`,
+    cta: 'I want more information',
     items: [
-      { id: 'flyers', name: 'Flyer design', description: 'Pieces that stop the scroll. Tell us about your event and we make it impossible to ignore.' },
+      { id: 'flyers', name: 'Flyer design', description: 'Pieces that stop the scroll. Tell us about your project and we make it impossible to ignore.' },
       { id: 'web', name: 'Software development', description: 'Fast, beautiful, easy-to-use sites. See your brand working on any screen.' },
       { id: 'redaccion', name: 'Copywriting', description: 'Copy with personality and no fluff. Say what you mean and get understood the first time.' },
       { id: 'redes', name: 'Social media management', description: 'We plan, design, and publish your content strategically.' },

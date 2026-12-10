@@ -378,7 +378,9 @@ RESEND_API_KEY=
 ```
 
 > [!TIP]
-> Las `NEXT_PUBLIC_FIREBASE_*` configuran el SDK web; **las reglas, no esas variables, protegen los datos**. `RESEND_API_KEY` es privada y opcional para probar el guardado: se lee solo en el servidor y no se versiona.
+> Las `NEXT_PUBLIC_FIREBASE_*` configuran el SDK web; **las reglas, no esas variables, protegen los datos**. `RESEND_API_KEY` es privada, se lee solo en el servidor y no se versiona — **sin prefijo `NEXT_PUBLIC_`**: si falta o está mal nombrada, `POST /api/contact/notify` responde `503`/`502` y deja el detalle en los logs del hosting (la consulta igual queda guardada en Firestore y visible en la bandeja).
+>
+> El remitente por defecto es `onboarding@resend.dev`, que en Resend **solo puede entregar al email dueño de la cuenta** de Resend. Eso alcanza para el aviso interno a `fruitystudio.team@gmail.com` si esa es la cuenta; para enviar desde un dominio propio, verificalo en Resend (registros SPF/DKIM) y definí `RESEND_FROM_EMAIL=Fruity Studio <avisos@tu-dominio>`.
 
 4. 📜 Reglas: `npm run firebase:login` y `npm run firebase:rules`. Confirmá el proyecto de destino antes de publicar.
 5. 🌱 Carga inicial: `npm run firebase:migrate-content` escribe los diccionarios locales en Firestore. Revisá el destino fijado en el script antes de correrlo: no lo infiere del `.env.local`.

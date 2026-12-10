@@ -1,5 +1,9 @@
 export const SERVICES_SECTION_ID = 'servicios'
 
+export const SERVICES_CONTACT_HREF = '#contacto'
+
+export const SERVICES_CTA_WRAPPER_CLASSES = 'mt-10 flex justify-end'
+
 export const SERVICES_LIST_CLASSES =
   'divide-y divide-ink/15 border-b border-ink/15'
 

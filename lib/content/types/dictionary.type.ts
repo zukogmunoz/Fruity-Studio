@@ -50,6 +50,7 @@ export interface Dictionary {
     kicker: string
     title: string
     count: (n: number) => string
+    cta: string
     items: Service[]
   }
   packages: {
