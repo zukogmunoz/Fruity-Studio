@@ -3,19 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
+    "dev": "next dev",
     "start": "next start",
     "lint": "eslint",
     "firebase:login": "firebase login",
     "firebase:rules": "firebase deploy --only firestore:rules",
-    "firebase:migrate-content": "node --experimental-strip-types scripts/migrate-content-to-firestore.mjs"
+    "firebase:migrate-content": "node --experimental-strip-types scripts/migrate-content-to-firestore.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.122",
     "@ai-sdk/react": "^4.0.183",
     "@base-ui/react": "^1.9.0",
     "@emailjs/browser": "^5.0.3",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@reduxjs/toolkit": "^2.16.0",
@@ -41,6 +46,7 @@
     "eslint-config-next": "16.4.6",
     "firebase-tools": "^15.37.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.0"
   }
 }
